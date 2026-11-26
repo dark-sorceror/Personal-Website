@@ -46,7 +46,7 @@ export const CURRENTLY: Entry[] = [
         roles: [
             {
                 title: "Co-Founder",
-                start: "Nov 2025",
+                start: "Oct 2026",
                 location: "Hamilton, ON",
             },
         ],
@@ -72,22 +72,12 @@ export const CURRENTLY: Entry[] = [
         href: "https://www.macexo.com",
         logo: "/media/logos/mcmaster-exoskeleton.png",
         description:
-            "500 Hz IMU acquisition and a distributed CAN network for a powered exoskeleton",
-    },
-    {
-        roles: [
-            { title: "AI/ML", start: "Nov 2025", location: "Hamilton, ON" },
-        ],
-        company: "McMaster EcoCAR",
-        href: "https://www.macecocar.ca",
-        logo: "/media/logos/mcmaster-ecocar.jpg",
-        description:
-            "model-based controls, diagnostics and perception for an autonomous EV",
+            "leading a team of 9 developing sensing and control software for a powered exoskeleton. Work includes 500 Hz IMU acquisition and a distributed CAN network",
     },
     {
         roles: [
             {
-                title: "Software Engineering",
+                title: "Bachelor of Software Engineering Co-op, B.Eng.",
                 start: "Sep 2025",
                 end: "Apr 2029",
                 location: "Hamilton, ON",
@@ -102,7 +92,22 @@ export const PREVIOUSLY: Entry[] = [
     {
         roles: [
             {
-                title: "Autonomous & Mechanical Engineer",
+                title: "AI/ML Engineer",
+                start: "Nov 2025",
+                end: "Oct 2026",
+                location: "Hamilton, ON",
+            },
+        ],
+        company: "McMaster EcoCAR",
+        href: "https://www.macecocar.ca",
+        logo: "/media/logos/mcmaster-ecocar.jpg",
+        description:
+            "developing model-based controls, diagnostics, and perception for autonomous EV systems",
+    },
+    {
+        roles: [
+            {
+                title: "Autonomous & Robotics Engineer",
                 start: "Sep 2022",
                 end: "Jun 2025",
                 location: "Calgary, AB",
@@ -112,15 +117,22 @@ export const PREVIOUSLY: Entry[] = [
         href: "https://github.com/dark-sorceror/Nova_High-Stakes-2024-25",
         logo: "/media/logos/nova-robotics.png",
         description:
-            "6th of 200 teams at Canada's largest VEX tournament; built the full autonomous nav stack in C/C++",
+            "built autonomous navigation software in C/C++; the team placed 6th of 200 at Canada's largest VEX tournament",
     },
     {
         roles: [
-            { title: "Robotics Coach", start: "", location: "Calgary, AB" },
+            {
+                title: "Robotics Coach",
+                start: "Sep 2024",
+                end: "May 2025",
+                location: "Calgary, AB",
+            },
         ],
         company: "Western Mechatronics",
         href: "https://www.westernmech.ca/",
         logo: "/media/logos/western-mechatronics.png",
+        description:
+            "mentored the next generation of robotics engineers through hands-on design and programming",
     },
     {
         roles: [

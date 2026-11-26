@@ -276,9 +276,21 @@ try {
                 const detail = page.locator(
                     'summary[aria-label="Details for McMaster Exoskeleton"]',
                 );
-                await detail.click();
+                const earlier = page.getByRole("list", {
+                    name: "Earlier roles at McMaster Exoskeleton",
+                    exact: true,
+                });
+                assert(await earlier.isVisible());
+                // The wider target protects the company link. Click the
+                // chevron and keep it clear of the floating contact island.
+                await detail.evaluate((el) =>
+                    el.scrollIntoView({ block: "center", behavior: "instant" }),
+                );
+                await detail.locator("svg").click();
                 assert(await detail.evaluate((el) => el.parentElement.open));
-                await detail.click();
+                assert(await earlier.isVisible());
+                await detail.locator("svg").click();
+                assert(await earlier.isVisible());
             }
             assert(
                 await page.evaluate(

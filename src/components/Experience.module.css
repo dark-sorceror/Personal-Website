@@ -36,13 +36,15 @@
     }
     .mobileToggle {
         position: absolute;
-        top: -10px;
-        /* Keep the 44px hit area outside the title's reserved right edge. */
+        top: -12px;
+        /* The title link sits above this larger target; empty row space expands. */
+        left: 38px;
         right: -20px;
-        width: 44px;
-        height: 44px;
-        display: grid;
-        place-items: center;
+        height: 60px;
+        padding: 0 14px 12px 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
         list-style: none;
         cursor: pointer;
         border-radius: 4px;
@@ -74,6 +76,8 @@
         color: var(--link-color);
     }
     .mobileCompany a {
+        position: relative;
+        z-index: 1;
         font-weight: inherit;
         text-decoration: none;
     }
@@ -132,41 +136,39 @@
         font-size: var(--mobile-reading, 0.875rem);
         line-height: 1.65;
     }
-    .mobileHistory {
-        margin-top: 14px;
-    }
-    .historyLabel,
     .historyDate {
         font-size: var(--mobile-meta, 0.75rem);
         line-height: 1.5;
         color: var(--text-muted);
     }
     .historyList {
-        margin: 9px 0 0 3px;
-        padding: 0 0 0 14px;
-        border-left: 1px solid var(--accent-line);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 12px 0 0 38px;
+        padding: 0;
         list-style: none;
     }
     .historyList li {
         position: relative;
-        padding-bottom: 8px;
-    }
-    .historyList li:last-child {
-        padding-bottom: 0;
+        padding-left: 22px;
     }
     .historyList li::before {
         content: "";
         position: absolute;
-        left: -17px;
-        top: 8px;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--text-muted);
-        box-shadow: 0 0 0 3px var(--bg);
+        left: 1px;
+        top: -3px;
+        width: 12px;
+        height: 16px;
+        border-left: 1px solid var(--text-muted);
+        border-bottom: 1px solid var(--text-muted);
+        border-bottom-left-radius: 7px;
+        opacity: 0.6;
     }
     .historyTitle {
-        font-size: var(--mobile-reading, 0.875rem);
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: var(--text-muted);
     }
     .historyDate {
         margin-top: 3px;

@@ -6,6 +6,7 @@ import { Quotes } from "@/components/Quotes";
 import { ExperienceList } from "@/components/Experience";
 import { CURRENTLY, PREVIOUSLY } from "@/components/experienceData";
 import { MobileDock } from "@/components/MobileDock";
+import site from "@/lib/site.json";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
     return (
@@ -51,7 +52,7 @@ export function HomePage({
                         >
                             <div>
                                 <h1 className="m-0 text-[36px] leading-[1.1] font-bold text-(--link-color)">
-                                    Hao Yan
+                                    {site.name}
                                 </h1>
                                 <p className="mobile-location hidden phone:block">
                                     Hamilton, ON
@@ -71,10 +72,11 @@ export function HomePage({
                                 </span>
                             </div>
                         </div>
-                        <p data-mobile-intro className="hidden phone:block">
-                            I’m a software engineering student at McMaster,
-                            building developer tools and exploring how AI can
-                            make software more useful.
+                        <p
+                            data-home-intro
+                            className="mt-[20px] max-w-[58ch] text-lg leading-[1.65] text-(--text-muted) [text-wrap:pretty]"
+                        >
+                            {site.bio}
                         </p>
                     </header>
                     <section className="mb-[28px]">

@@ -112,11 +112,9 @@ function LedgerItem({ entry }: { entry: Entry }) {
     );
 }
 
-// Native disclosure keeps the phone overview short while preserving every
-// description and earlier role for touch and keyboard users.
+// Keep the role history visible; the disclosure expands the current work.
 function MobileLedgerItem({ entry }: { entry: Entry }) {
     const [current, ...earlier] = entry.roles;
-    const expandable = Boolean(entry.description || earlier.length);
     const dates = formatDates(current);
     const description = entry.description
         ? entry.description[0].toUpperCase() + entry.description.slice(1)
@@ -176,28 +174,25 @@ function MobileLedgerItem({ entry }: { entry: Entry }) {
                     </span>
                 </div>
             </div>
-            {expandable && (
+            {earlier.length > 0 && (
+                <ol
+                    className={styles.historyList}
+                    aria-label={"Earlier roles at " + entry.company}
+                >
+                    {earlier.map((role) => (
+                        <li key={role.title}>
+                            <p className={styles.historyTitle}>{role.title}</p>
+                            <p className={styles.historyDate}>
+                                {formatDates(role)}
+                                {role.location && " · " + role.location}
+                            </p>
+                        </li>
+                    ))}
+                </ol>
+            )}
+            {description && (
                 <ExperienceDisclosure label={"Details for " + entry.company}>
-                    {description && <p>{description}</p>}
-                    {earlier.length > 0 && (
-                        <div className={styles.mobileHistory}>
-                            <p className={styles.historyLabel}>Earlier roles</p>
-                            <ol className={styles.historyList}>
-                                {earlier.map((role) => (
-                                    <li key={role.title}>
-                                        <p className={styles.historyTitle}>
-                                            {role.title}
-                                        </p>
-                                        <p className={styles.historyDate}>
-                                            {formatDates(role)}
-                                            {role.location &&
-                                                " · " + role.location}
-                                        </p>
-                                    </li>
-                                ))}
-                            </ol>
-                        </div>
-                    )}
+                    <p>{description}</p>
                 </ExperienceDisclosure>
             )}
         </li>

@@ -80,7 +80,7 @@
     .content [data-home-header] {
         margin-bottom: 28px;
     }
-    .content [data-mobile-intro] {
+    .content [data-home-intro] {
         margin-top: 20px;
         font-size: 0.9375rem;
         line-height: 1.6;
@@ -116,14 +116,14 @@
         text-transform: none;
     }
     .content [data-home-identity],
-    .content [data-mobile-intro],
+    .content [data-home-intro],
     .content main > section {
         animation: mobile-arrive 680ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
     .content [data-home-identity] {
         animation-delay: 60ms;
     }
-    .content [data-mobile-intro] {
+    .content [data-home-intro] {
         animation-delay: 180ms;
     }
     .content main > section:nth-of-type(1) {
@@ -153,7 +153,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
     .content [data-home-identity],
-    .content [data-mobile-intro],
+    .content [data-home-intro],
     .content main > section {
         animation: none;
     }

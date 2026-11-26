@@ -6,9 +6,17 @@ company and project headings use 16px Libre Baskerville; role descriptions use
 14px system sans and metadata uses 12px. The bookshelf shows four cover images
 with accessible labels.
 
-Mobile experience details retain native `details`/`summary` semantics. Their
-height and text animate over 360ms when opening and 300ms when closing. Quick
-reversals start from the current geometry. Width changes settle the animation;
+The introduction beneath the name appears on both layouts. Its wording comes
+from `src/lib/site.json`, shared with the link-preview description. Earlier
+mobile experience roles stay visible below the current position, indented with
+rounded L-shaped connectors. The dropdown expands only the work description,
+below the earlier roles so the role history stays together.
+
+Mobile experience details retain native `details`/`summary` semantics. The
+expand target covers the space beside the company link, which stays separately
+clickable above it. Titles, descriptions and dates share the desktop data source.
+The panels' height and text animate over 360ms when opening and 300ms when closing.
+Quick reversals start from the current geometry. Width changes settle the animation;
 viewport-height changes from browser chrome do not interrupt it. Reduced motion
 opens and closes immediately.
 

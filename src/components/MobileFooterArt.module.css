@@ -8,7 +8,7 @@
         display: block;
         position: relative;
         width: 100%;
-        margin-top: -92px;
+        margin-top: -104px;
         /* Leave room for the island and the device's safe area. */
         padding-bottom: calc(80px + env(safe-area-inset-bottom));
     }
@@ -23,13 +23,13 @@
         mask-image: linear-gradient(
             transparent,
             #000 20%,
-            #000 68%,
+            #000 80%,
             transparent
         );
         -webkit-mask-image: linear-gradient(
             transparent,
             #000 20%,
-            #000 68%,
+            #000 80%,
             transparent
         );
     }

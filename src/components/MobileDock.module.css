@@ -8,6 +8,7 @@
         position: fixed;
         z-index: 100;
         --dock-motion: 400ms cubic-bezier(0.22, 0.8, 0.32, 1);
+        --progress-duration: 120ms;
         /* A stable host keeps centering and hit targets independent of the
            glass surface's compositor animation. */
         inset-inline: 0;
@@ -112,7 +113,7 @@
         stroke-linecap: round;
         stroke-dasharray: 1;
         stroke-dashoffset: 1;
-        transition: stroke-dashoffset 120ms linear;
+        transition: stroke-dashoffset var(--progress-duration) linear;
         transform: rotate(-90deg);
         transform-origin: 14px 14px;
     }
@@ -131,11 +132,15 @@
         color: var(--link-color);
         opacity: 1;
     }
+    .dock[data-page-complete] .progressRing {
+        /* Finish the fill, then close the circle without overlapping caps. */
+        animation: close-ring 0s var(--progress-duration) forwards;
+    }
     .dock[data-page-complete] .upArrow {
         opacity: 1;
         transform: none;
         /* Let the ring finish filling before the arrow enters. */
-        transition-delay: 120ms;
+        transition-delay: var(--progress-duration);
     }
     :global(html:not([data-page-scrolled])) .backToTop {
         opacity: 0.35;
@@ -173,6 +178,12 @@
     }
 }
 
+@keyframes close-ring {
+    to {
+        stroke-dasharray: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .dock,
     .surface,
@@ -182,5 +193,9 @@
     .progressRing {
         animation: none;
         transition: none;
+    }
+    .dock[data-page-complete] .progressRing {
+        animation: none;
+        stroke-dasharray: none;
     }
 }
