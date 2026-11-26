@@ -1,8 +1,8 @@
 // Profile the production export through interception; no server is started.
 import fs from "node:fs/promises";
 import assert from "node:assert/strict";
-import path from "node:path";
 import { chromium } from "playwright";
+import { siteUrl } from "./site.mjs";
 
 const label = process.argv[2] || "current";
 const destination = "/private/tmp/ascii-background-performance";
@@ -11,12 +11,17 @@ const browser = await chromium.launch();
 const results = [];
 try {
     for (const [scene, width, height] of [
-        ["stars", 1440, 1000],
-        ["stars", 2560, 1440],
+        ["nebula", 1440, 1000],
+        ["nebula", 2560, 1440],
+        ["nebula", 390, 844],
+        ["nebula", 844, 390],
     ]) {
+        const mobile = width < 1024;
         const context = await browser.newContext({
             viewport: { width, height },
             deviceScaleFactor: 2,
+            isMobile: mobile,
+            hasTouch: mobile,
             reducedMotion: "no-preference",
         });
         await context.addInitScript(() => {
@@ -49,39 +54,29 @@ try {
                 },
             };
         });
-        await context.route("**/*", async (route) => {
-            const url = new URL(route.request().url());
-            if (url.origin !== "http://site.local") return route.abort();
-            let file = path.join(
-                path.resolve("out"),
-                decodeURIComponent(url.pathname),
-            );
-            if (url.pathname.endsWith("/"))
-                file = path.join(file, "index.html");
-            const type = {
-                ".html": "text/html",
-                ".js": "application/javascript",
-                ".css": "text/css",
-                ".woff2": "font/woff2",
-                ".webp": "image/webp",
-                ".png": "image/png",
-                ".svg": "image/svg+xml",
-                ".json": "application/json",
-            }[path.extname(file)];
-            try {
-                await route.fulfill({
-                    body: await fs.readFile(file),
-                    contentType: type || "application/octet-stream",
-                });
-            } catch {
-                await route.fulfill({ status: 404 });
-            }
-        });
         const page = await context.newPage();
         const errors = [];
         page.on("pageerror", (error) => errors.push(error.message));
-        await page.goto("http://site.local/");
-        await page.locator("canvas[data-ready='true']").waitFor();
+        const url = await siteUrl(context);
+        page.on("response", (response) => {
+            if (
+                new URL(response.url()).origin === new URL(url).origin &&
+                response.status() >= 400
+            ) {
+                errors.push(
+                    `Missing asset (${response.status()}): ${response.url()}`,
+                );
+            }
+        });
+        await page.goto(url);
+        await page.evaluate(() => document.fonts.ready);
+        await page
+            .locator(`canvas[data-scene="${scene}"][data-ready="true"]`)
+            .waitFor();
+        if (mobile)
+            await page.evaluate(() =>
+                scrollTo(0, document.documentElement.scrollHeight),
+            );
         await page.waitForTimeout(1600);
         const client = await context.newCDPSession(page);
         await client.send("Performance.enable");
@@ -105,6 +100,7 @@ try {
         durations.sort((a, b) => a - b);
         const result = {
             scene,
+            placement: mobile ? "footer" : "backdrop",
             viewport: `${width}x${height}@2`,
             frames: durations.length,
             fps: +(durations.length / seconds).toFixed(1),
@@ -123,6 +119,21 @@ try {
             longTasks,
             errors,
         };
+        if (mobile) {
+            await page.evaluate(() => scrollTo(0, 0));
+            await page.waitForTimeout(200);
+            await page.evaluate(() => window.backgroundProfile.reset());
+            await page.waitForTimeout(500);
+            const idle = await page.evaluate(() =>
+                window.backgroundProfile.read(),
+            );
+            result.offscreenFrames = idle.durations.length;
+            assert.equal(
+                result.offscreenFrames,
+                0,
+                "Footer stops rendering offscreen",
+            );
+        }
         results.push(result);
         console.log(JSON.stringify(result));
         await client.detach();

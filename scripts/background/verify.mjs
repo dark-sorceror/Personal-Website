@@ -1,27 +1,13 @@
-// Stream the static export into an isolated browser without opening a server.
+// Verify the production export's desktop backdrop and mobile-only layout.
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import path from "node:path";
 import { chromium, webkit } from "playwright";
+import { siteUrl } from "./site.mjs";
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const browser = await engine.launch();
-const folder = `/private/tmp/deep-space-review/${process.argv.includes("--webkit") ? "webkit" : "chromium"}`;
+const folder = `/private/tmp/deep-space-review/${engine.name()}`;
 await fs.mkdir(folder, { recursive: true });
-const types = {
-    ".html": "text/html",
-    ".js": "application/javascript",
-    ".css": "text/css",
-    ".json": "application/json",
-    ".png": "image/png",
-    ".jpg": "image/jpeg",
-    ".webp": "image/webp",
-    ".svg": "image/svg+xml",
-    ".woff2": "font/woff2",
-    ".ico": "image/x-icon",
-    ".gif": "image/gif",
-    ".txt": "text/plain",
-};
 const viewports = process.argv.includes("--mobile")
     ? [
           [320, 568, true],
@@ -34,18 +20,19 @@ const viewports = process.argv.includes("--mobile")
           [1440, 1000, false],
           [2560, 1440, false],
           [1024, 768, false],
-          [390, 844, true],
           [320, 568, true],
+          [360, 800, true],
+          [390, 844, true],
+          [430, 932, true],
+          [844, 390, true],
       ];
 const errors = [];
 
-async function appearance(page, mode) {
+async function palette(page, mode) {
     await page.waitForFunction((mode) => {
         const root = document.documentElement;
-        const canvas = document.querySelector("canvas[data-scene]");
         return (
             root.dataset.theme === mode &&
-            canvas?.dataset.palette === mode &&
             !root.hasAttribute("data-theme-fading")
         );
     }, mode);
@@ -55,29 +42,36 @@ async function appearance(page, mode) {
         ),
         mode === "dark" ? "rgb(13, 13, 13)" : "rgb(247, 245, 240)",
     );
-    assert.equal(await page.locator('canvas[data-scene="stars"]').count(), 1);
-    assert.equal(
-        await page
-            .getByRole("button", { name: /^(Previous|Next) background$/ })
-            .count(),
-        0,
+}
+async function ready(page) {
+    await page.locator('canvas[data-scene][data-ready="true"]').waitFor();
+}
+async function scrollBottom(page) {
+    await page.evaluate(() =>
+        scrollTo({
+            top: document.documentElement.scrollHeight,
+            behavior: "instant",
+        }),
     );
+    await page.waitForTimeout(150);
+}
+async function phaseChanges(canvas) {
+    const phase = await canvas.getAttribute("data-phase");
+    await canvas
+        .page()
+        .waitForFunction(
+            ({ selector, phase }) =>
+                document.querySelector(selector)?.dataset.phase !== phase,
+            { selector: "canvas[data-scene]", phase },
+        );
+}
+async function still(canvas) {
+    const phase = await canvas.getAttribute("data-phase");
+    await canvas.page().waitForTimeout(180);
     assert.equal(
-        await page.getByRole("group", { name: "Background controls" }).count(),
-        0,
-    );
-    assert.equal(
-        await page
-            .getByRole("link", { name: "LinkedIn", exact: true })
-            .getAttribute("href"),
-        "https://www.linkedin.com/in/haoyan160/",
-    );
-    assert(
-        await page.evaluate(
-            () =>
-                document.documentElement.scrollWidth <=
-                document.documentElement.clientWidth,
-        ),
+        await canvas.getAttribute("data-phase"),
+        phase,
+        "Offscreen/reduced motion must stop the canvas clock",
     );
 }
 
@@ -89,196 +83,218 @@ try {
                 deviceScaleFactor: 2,
                 isMobile: mobile,
                 hasTouch: mobile,
-                colorScheme: "light",
                 reducedMotion: "no-preference",
             });
-            await context.addInitScript((mode) => {
-                if (localStorage.getItem("theme") === null)
-                    localStorage.setItem("theme", mode);
-                // Former experiment selections must not change the only backdrop.
-                localStorage.setItem(
-                    "haoyan.space-studies.v1",
-                    JSON.stringify({ scene: "polar-jet" }),
-                );
-            }, saved);
-            await context.route("**/*", async (route) => {
-                const url = new URL(route.request().url());
-                if (url.origin !== "http://site.local") return route.abort();
-                if (
-                    /^\/history\/[^/]+\/thumbnail-(dark|light)\.jpg$/.test(
-                        url.pathname,
-                    )
-                ) {
-                    return route.fulfill({
-                        contentType: "image/png",
-                        body: Buffer.from(
-                            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=",
-                            "base64",
-                        ),
-                    });
-                }
-                const file = path.join(
-                    path.resolve("out"),
-                    decodeURIComponent(url.pathname),
-                    url.pathname.endsWith("/") ? "index.html" : "",
-                );
-                try {
-                    await route.fulfill({
-                        body: await fs.readFile(file),
-                        contentType:
-                            types[path.extname(file)] ||
-                            "application/octet-stream",
-                    });
-                } catch {
-                    errors.push(`Missing asset: ${url.pathname}`);
-                    await route.fulfill({ status: 404 });
-                }
-            });
-            const page = await context.newPage();
-            page.on("pageerror", (error) => errors.push(error.message));
-            page.on("console", (message) => {
-                if (message.type() === "error") errors.push(message.text());
-            });
-            await page.goto("http://site.local/");
-            await page.locator('canvas[data-ready="true"]').waitFor();
-            await appearance(page, saved);
-            const canvas = page.locator("canvas[data-scene]");
-            assert.equal(
-                await canvas.getAttribute("data-animated"),
-                String(!mobile),
+            await context.addInitScript(
+                (mode) => localStorage.setItem("theme", mode),
+                saved,
             );
-            if (!mobile) {
-                const phase = await canvas.getAttribute("data-phase");
-                await page.waitForFunction(
-                    (phase) =>
-                        document.querySelector("canvas[data-scene]").dataset
-                            .phase !== phase,
-                    phase,
+            const page = await context.newPage();
+            page.setDefaultTimeout(10_000);
+            page.on("pageerror", (error) => errors.push(error.message));
+            const url = await siteUrl(context);
+            page.on("response", (response) => {
+                if (
+                    new URL(response.url()).origin === new URL(url).origin &&
+                    response.status() >= 400
+                ) {
+                    errors.push(
+                        `Missing asset (${response.status()}): ${response.url()}`,
+                    );
+                }
+            });
+            await page.goto(url);
+            await page.evaluate(() => document.fonts.ready);
+            await ready(page);
+            await page.waitForTimeout(1400);
+            await palette(page, saved);
+            const canvas = page.locator("canvas[data-scene]");
+            const footer = page.locator("[data-mobile-footer]");
+            const dock = page.getByRole("navigation", {
+                name: "Contact and appearance",
+            });
+            const toggle = page.getByRole("button", {
+                name: "Toggle theme",
+                exact: true,
+            });
+            assert.equal(await canvas.count(), 1);
+            assert.equal(await canvas.getAttribute("data-scene"), "nebula");
+            assert.equal(
+                await page
+                    .locator(
+                        '[data-background-experiments], summary[aria-label="Choose footer style"]',
+                    )
+                    .count(),
+                0,
+            );
+            assert.equal(
+                await page
+                    .getByRole("link", { name: "LinkedIn", exact: true })
+                    .getAttribute("href"),
+                "https://www.linkedin.com/in/haoyan160/",
+            );
+            if (mobile) {
+                assert(await dock.isVisible());
+                assert.equal(
+                    await footer
+                        .locator("[data-footer-style]")
+                        .getAttribute("data-footer-style"),
+                    "nebula",
+                    "Cloud nursery is the initial mobile footer",
+                );
+                assert.equal(
+                    await canvas.evaluate(
+                        (el) => getComputedStyle(el).position,
+                    ),
+                    "absolute",
+                );
+                assert.equal(
+                    await page.locator("[data-space-layer]").count(),
+                    0,
+                    "Mobile has no full-screen backdrop",
+                );
+                await still(canvas);
+                const fonts = await page.evaluate(() => {
+                    const company = document.querySelector(
+                        '[class*="mobileCompany"]',
+                    );
+                    const project = document.querySelector(
+                        '[class*="Projects-module"][class*="title"]',
+                    );
+                    return [company, project].map(
+                        (el) => getComputedStyle(el).fontFamily,
+                    );
+                });
+                assert.match(fonts[0], /Libre Baskerville/);
+                assert.equal(
+                    fonts[0],
+                    fonts[1],
+                    "Company and project headings share the serif face",
+                );
+                const covers = await page
+                    .getByRole("region", { name: "On the shelf" })
+                    .locator("img")
+                    .evaluateAll((els) =>
+                        els.map((el) => el.getBoundingClientRect().top),
+                    );
+                assert.equal(covers.length, 4);
+                // Different book aspect ratios share a baseline, not a top edge.
+                const bottoms = await page
+                    .getByRole("region", { name: "On the shelf" })
+                    .locator("img")
+                    .evaluateAll((els) =>
+                        els.map((el) => el.getBoundingClientRect().bottom),
+                    );
+                assert(Math.max(...bottoms) - Math.min(...bottoms) < 1);
+                await scrollBottom(page);
+                const bounds = await page.evaluate(() => {
+                    const quote = document
+                        .querySelector("footer figure")
+                        .getBoundingClientRect();
+                    const art = document
+                        .querySelector("[data-footer-style]")
+                        .getBoundingClientRect();
+                    const dock = document
+                        .querySelector(
+                            'nav[aria-label="Contact and appearance"]',
+                        )
+                        .getBoundingClientRect();
+                    return {
+                        quoteBottom: quote.bottom,
+                        artTop: art.top,
+                        artBottom: art.bottom,
+                        dockTop: dock.top,
+                    };
+                });
+                assert(
+                    bounds.artTop < bounds.quoteBottom,
+                    "Footer fades in within the quote area",
+                );
+                assert(
+                    bounds.quoteBottom < bounds.dockTop - 8,
+                    "Dock leaves the quote readable",
+                );
+                assert(
+                    bounds.artBottom < bounds.dockTop,
+                    "Artwork clears the island at the bottom",
+                );
+            } else {
+                assert(!(await footer.isVisible()));
+                assert(!(await dock.isVisible()));
+                assert.equal(await footer.locator("canvas").count(), 0);
+                const box = await canvas.boundingBox();
+                assert(
+                    Math.abs(box.width - width) < 1 &&
+                        Math.abs(box.height - height) < 1,
                 );
             }
-            // Freeze motion to prove theme changes recolor the same composition.
+            await phaseChanges(canvas);
             await page.emulateMedia({ reducedMotion: "reduce" });
             await page.waitForFunction(
                 () =>
                     document.querySelector("canvas[data-scene]").dataset
                         .animated === "false",
             );
-            if (width === 1440 && saved === "dark") {
-                const paused = await canvas.getAttribute("data-phase");
-                await page.waitForTimeout(120);
-                assert.equal(await canvas.getAttribute("data-phase"), paused);
-                await page.emulateMedia({ reducedMotion: "no-preference" });
-                await page.waitForFunction(
-                    (phase) =>
-                        document.querySelector("canvas[data-scene]").dataset
-                            .phase !== phase,
-                    paused,
-                );
-                await page.emulateMedia({ reducedMotion: "reduce" });
-                await page.waitForFunction(
-                    () =>
-                        document.querySelector("canvas[data-scene]").dataset
-                            .animated === "false",
-                );
-            }
-            const stars = page.locator('[data-space-layer="stars"]');
-            const before = await stars.evaluate((canvas) => canvas.toDataURL());
+            await still(canvas);
+            const before = await canvas.evaluate((el) => el.toDataURL());
             const other = saved === "dark" ? "light" : "dark";
-            const toggle = page.getByRole("button", {
-                name: "Toggle theme",
-                exact: true,
-            });
-            if (mobile) {
-                const box = await toggle.boundingBox();
-                assert(
-                    box.width >= 44 && box.height >= 44,
-                    "Theme toggle needs a 44px touch target",
-                );
-                const art = await canvas.boundingBox();
-                const reading = await page
-                    .locator("main > section")
-                    .first()
-                    .boundingBox();
-                assert(
-                    art.y + art.height <= reading.y - 16,
-                    "Phone art must finish before reading content",
-                );
-            }
             await toggle.click();
-            await appearance(page, other);
+            await palette(page, other);
             assert.notEqual(
-                await stars.evaluate((canvas) => canvas.toDataURL()),
+                await canvas.evaluate((el) => el.toDataURL()),
                 before,
-                "The stars must also change palette",
+                "Artwork follows the theme",
             );
             assert.equal(
                 await page.evaluate(() => localStorage.getItem("theme")),
                 other,
             );
-            await page.screenshot({
-                path: `${folder}/${width}x${height}-${other}.png`,
-            });
-            await page.reload();
-            await page.locator('canvas[data-ready="true"]').waitFor();
-            await appearance(page, other);
             await toggle.focus();
             await page.keyboard.press("Enter");
-            await appearance(page, saved);
-            // Rapid clicks retain the original toggle's synchronization.
+            await palette(page, saved);
             await toggle.click();
             await toggle.click();
-            await appearance(page, saved);
-            const phase = await canvas.getAttribute("data-phase");
-            await page.waitForTimeout(120);
-            assert.equal(
-                await canvas.getAttribute("data-phase"),
-                phase,
-                "Reduced motion must stay static",
-            );
-            await page.locator("footer").scrollIntoViewIfNeeded();
-            const footer = await page.evaluate(() => {
-                const quote = document.querySelector("footer figure");
-                const range = document.createRange();
-                range.selectNodeContents(quote);
-                return {
-                    position: getComputedStyle(quote).position,
-                    bottom: range.getBoundingClientRect().bottom,
-                    dockTop: document
-                        .querySelector(".sidebar")
-                        .getBoundingClientRect().top,
-                };
-            });
-            assert.equal(footer.position, "static");
-            if (mobile)
-                assert(
-                    footer.bottom < footer.dockTop - 8,
-                    "Dock must not cover the quote",
-                );
+            await palette(page, saved);
             await page.screenshot({
-                path: `${folder}/${width}x${height}-${saved}-footer.png`,
+                path: `${folder}/${width}x${height}-${saved}.png`,
             });
-            if (width === 1440 && saved === "dark") {
-                await page.goto("http://site.local/history/");
-                await page.waitForFunction(
-                    () => document.querySelector("body > canvas").width > 1,
+
+            if (mobile) {
+                if (width === 390 && saved === "dark") {
+                    await page
+                        .getByRole("button", {
+                            name: "View Lumen diagrams",
+                            exact: true,
+                        })
+                        .click();
+                    assert(await page.getByRole("dialog").isVisible());
+                    await page.keyboard.press("Escape");
+                    assert.equal(await page.getByRole("dialog").count(), 0);
+                }
+                await page.getByRole("button", { name: "Back to top" }).click();
+                await page.waitForFunction(() => scrollY < 1);
+                const detail = page.locator(
+                    'summary[aria-label="Details for McMaster Exoskeleton"]',
                 );
-                assert.equal(
-                    await page.locator("canvas[data-scene]").count(),
-                    0,
-                );
-                await page
-                    .getByRole("button", { name: "Toggle theme", exact: true })
-                    .click();
-                await page.waitForFunction(
-                    () => document.documentElement.dataset.theme === "light",
-                );
+                await detail.click();
+                assert(await detail.evaluate((el) => el.parentElement.open));
+                await detail.click();
             }
+            assert(
+                await page.evaluate(
+                    () =>
+                        document.documentElement.scrollWidth <=
+                        document.documentElement.clientWidth,
+                ),
+                "No horizontal overflow",
+            );
+            assert.deepEqual(errors, []);
+            console.log(`${engine.name()} ${width}×${height} ${saved}: passed`);
             await context.close();
         }
     }
-    assert.deepEqual(errors, []);
     console.log(
-        `Verified one star-field background, no arrows, original theme toggle, both palettes, saved preferences, keyboard access, reduced motion, mobile layout and footer. Screenshots: ${folder}`,
+        `Verified responsive layouts, themes, fixed Cloud nursery artwork, canvas lifecycles, typography and disclosures. Screenshots: ${folder}`,
     );
 } finally {
     await browser.close();

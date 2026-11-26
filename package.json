@@ -16,6 +16,9 @@
         "visits:dev": "npm --prefix worker run migrate:local && npm --prefix worker run dev --",
         "background:verify": "node scripts/background/verify.mjs",
         "background:verify:mobile": "node scripts/background/verify.mjs --mobile",
+        "background:verify:dock": "node scripts/background/verify-dock.mjs",
+        "background:verify:mobile-controls": "node scripts/background/verify-mobile-refinements.mjs",
+        "background:verify:replay": "node scripts/background/verify-replay.mjs",
         "background:profile": "node scripts/background/profile.mjs"
     },
     "dependencies": {
