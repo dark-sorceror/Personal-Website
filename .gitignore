@@ -19,6 +19,7 @@
 
 # production
 /build
+/.social-preview/
 
 # misc
 .DS_Store

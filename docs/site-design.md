@@ -61,3 +61,31 @@ machine and browser; emulation does not replace physical-device testing.
 Static-export checks intercept requests locally and block external services.
 `SITE_URL=http://localhost:3001` instead targets a running preview with normal
 network access. Scripts print their generated report and screenshot locations.
+
+## Link previews
+
+`src/lib/site.json` supplies the title, address, role and bio. The preview
+description puts the role first, then the bio. Open Graph and X use the existing
+192×192 `h.` favicon as matching PNG thumbnails, with descriptive alt text.
+`twitter:card` is `summary`, so the metadata requests a compact text-and-thumbnail
+card instead of a large banner. Discord documents its layout selection in
+[Link Previews](https://docs.discord.com/developers/link-previews/overview#preview-layouts).
+Other sharing apps control their own image placement and may truncate text.
+
+Generate local Discord and X illustrations in dark and light interfaces:
+
+```sh
+npm run preview:cards
+node scripts/history/serve.mjs .social-preview --port 3002 --host 127.0.0.1
+```
+
+The preview at `http://localhost:3002` shows the icon beside the text. The X
+section has a web/mobile switch to illustrate the description visibility in
+[X's archived summary-card reference](https://web.archive.org/web/20260128060618/https://developer.x.com/en/docs/x-for-websites/cards/overview/summary).
+Its role/bio line break is a formatting experiment; X may collapse the newlines
+already present in the description metadata.
+These are local illustrations, not live captures from sharing services. Generated files
+are ignored by Git and excluded from the site export. To copy the favicon into
+both sharing images and update their alt text, run `npm run preview:cards -- --apply`.
+No running site or browser is required to generate the thumbnail or illustration.
+Rebuild to validate the final metadata.

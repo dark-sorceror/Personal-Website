@@ -9,6 +9,7 @@
         "typecheck": "tsc --noEmit",
         "test": "vitest run",
         "format": "prettier --write .",
+        "preview:cards": "node scripts/social-preview/render.mjs",
         "history:build": "node scripts/history/build.mjs",
         "history:suggest": "node scripts/history/suggest.mjs",
         "history:preview": "node scripts/history/preview.mjs",

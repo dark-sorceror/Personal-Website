@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Libre_Baskerville } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { DotCanvas } from "@/components/DotCanvas";
+import site from "@/lib/site.json";
 
 import "./globals.css";
 import "./theme-transition.css";
@@ -19,27 +20,27 @@ export const viewport: Viewport = {
     viewportFit: "cover",
 };
 
-const description = "Hao Yan";
+const description = `${site.role}\n\n${site.bio}`;
 
 // Link previews (Discord, X, iMessage, Slack, LinkedIn). The card image
 // comes from opengraph-image.png and twitter-image.png beside this file;
 // metadataBase turns their paths into the absolute URLs crawlers need.
 export const metadata: Metadata = {
-    metadataBase: new URL("https://haoyan.ca"),
-    title: "Hao Yan",
+    metadataBase: new URL(site.url),
+    title: site.name,
     description,
     alternates: { canonical: "/" },
     openGraph: {
         type: "website",
         url: "/",
-        siteName: "Hao Yan",
-        title: "Hao Yan",
+        siteName: new URL(site.url).hostname,
+        title: site.name,
         description,
         locale: "en_US",
     },
     twitter: {
-        card: "summary_large_image",
-        title: "Hao Yan",
+        card: "summary",
+        title: site.name,
         description,
         creator: "@darksorceror_",
     },
