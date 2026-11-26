@@ -22,6 +22,10 @@ src/
 worker/         # Visit counter: a Cloudflare Worker with D1
 ```
 
+See [site design and verification](docs/site-design.md) for layout behavior,
+rendering decisions and browser checks, and [ASCII backgrounds](docs/space-studies.md)
+for artwork sources and credits.
+
 ## Visit counter
 
 `worker/` is a Cloudflare Worker that numbers each visit in D1 and posts it to
@@ -30,6 +34,14 @@ site uses it when `NEXT_PUBLIC_VISIT_ENDPOINT` is set, and in development, where
 `history:dev` passes `/__visits/` on to the Worker, so a phone on the LAN reaches
 it through the site. A link tagged `?via=code` is counted with its tag, which
 is then taken off the address.
+
+In production, a visit is counted once per tab session. A reload or full-document
+navigation resumes the same visit using tab-scoped session storage, including
+cumulative visible time, link clicks and gallery progress. Time while the tab
+is hidden or the document is reloading is excluded. Tagged arrivals count as
+new visits; development intentionally counts each load separately. Tabs opened
+before resumable state was available retain their existing count without
+creating a replacement visit on reload.
 
 To run it locally, in two terminals:
 

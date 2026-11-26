@@ -28,6 +28,103 @@ export const visitorSession: VisitorSessionState = {
     events: [],
 };
 
+const SESSION_KEY = "haoyan.session.v1";
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function nonnegative(value: unknown): value is number {
+    return typeof value === "number" && Number.isFinite(value) && value >= 0;
+}
+
+function isStoredEvent(value: unknown): value is SessionEvent {
+    if (!isRecord(value)) return false;
+    switch (value.type) {
+        case "page":
+            return (
+                typeof value.path === "string" &&
+                nonnegative(value.ms) &&
+                value.since === null
+            );
+        case "click":
+            return (
+                typeof value.label === "string" &&
+                typeof value.href === "string" &&
+                nonnegative(value.timestamp)
+            );
+        case "gallery":
+            return (
+                typeof value.topic === "string" &&
+                typeof value.title === "string" &&
+                Array.isArray(value.seen) &&
+                value.seen.every((label) => typeof label === "string") &&
+                nonnegative(value.total)
+            );
+        default:
+            return false;
+    }
+}
+
+// Store cumulative time with stopped clocks. Reload/network time must never
+// be counted, and the Worker must receive the full visit, not just this load.
+export function persistSession(now: number) {
+    if (!visitorSession.visit) return;
+    try {
+        sessionStorage.setItem(
+            SESSION_KEY,
+            JSON.stringify({
+                visit: visitorSession.visit,
+                events: visitorSession.events.map((event) =>
+                    event.type === "page"
+                        ? { ...event, ms: pageTime(event, now), since: null }
+                        : event,
+                ),
+            }),
+        );
+    } catch {
+        // Blocked/full storage must not interrupt the page or beacon.
+    }
+}
+
+export function restoreSession(endpoint: string) {
+    try {
+        const saved: unknown = JSON.parse(
+            sessionStorage.getItem(SESSION_KEY) || "null",
+        );
+        if (
+            !isRecord(saved) ||
+            !isRecord(saved.visit) ||
+            saved.visit.endpoint !== endpoint ||
+            !Number.isSafeInteger(saved.visit.id) ||
+            Number(saved.visit.id) <= 0 ||
+            typeof saved.visit.token !== "string" ||
+            !saved.visit.token ||
+            !Array.isArray(saved.events) ||
+            !saved.events.every(isStoredEvent)
+        )
+            return;
+        visitorSession.visit = {
+            endpoint,
+            id: Number(saved.visit.id),
+            token: saved.visit.token,
+        };
+        visitorSession.events = saved.events;
+    } catch {
+        // An old or damaged snapshot cannot safely resume a visit.
+    }
+}
+
+export function forgetSession() {
+    visitorSession.visit = null;
+    visitorSession.events = [];
+    try {
+        sessionStorage.removeItem(SESSION_KEY);
+    } catch {
+        // The in-memory visit can still run when persistence is unavailable.
+    }
+}
+
 type Page = Extract<SessionEvent, { type: "page" }>;
 
 function currentPage() {
@@ -41,6 +138,7 @@ export function pausePage(now: number) {
 
     page.ms += now - page.since;
     page.since = null;
+    persistSession(now);
 }
 
 export function resumePage(now: number) {
@@ -51,7 +149,10 @@ export function resumePage(now: number) {
 // A new page starts its own clock; the same one again, as on a re-render,
 // carries on
 export function enterPage(path: string, now: number, showing: boolean) {
-    if (currentPage()?.path === path) return;
+    if (currentPage()?.path === path) {
+        if (showing) resumePage(now);
+        return;
+    }
 
     pausePage(now);
     visitorSession.events.push({
@@ -60,6 +161,7 @@ export function enterPage(path: string, now: number, showing: boolean) {
         ms: 0,
         since: showing ? now : null,
     });
+    persistSession(now);
 }
 
 function pageTime(page: Page, now: number) {
@@ -96,6 +198,7 @@ export function trackLinkClick(label: string, href: string) {
         href,
         timestamp: Date.now(),
     });
+    persistSession(Date.now());
 }
 
 // One step per gallery, where it was first opened, then how much of it was
@@ -119,8 +222,12 @@ export function trackGalleryView(
             seen: [label],
             total,
         });
+        persistSession(Date.now());
         return;
     }
 
-    if (!gallery.seen.includes(label)) gallery.seen.push(label);
+    if (!gallery.seen.includes(label)) {
+        gallery.seen.push(label);
+        persistSession(Date.now());
+    }
 }

@@ -152,9 +152,6 @@ export function getScene(id: SceneId): Scene {
     if (!scene) throw new RangeError(`Unknown background: ${id}`);
     return scene;
 }
-export function isSceneId(value: unknown): value is SceneId {
-    return typeof value === "string" && scenesById.has(value);
-}
 export function isPhotoScene(id: SceneId) {
     return getScene(id).kind === "photo";
 }

@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import { visitorSession } from "@/lib/session";
+import {
+    forgetSession,
+    persistSession,
+    restoreSession,
+    visitorSession,
+} from "@/lib/session";
 import { takeVia } from "@/lib/via";
 
 // The visit counter Worker, set for the deploy. In development the dev
@@ -75,6 +80,7 @@ async function logVisit(endpoint: string, via: string | null) {
             const { id, token } = await res.json();
 
             visitorSession.visit = { endpoint, id, token };
+            persistSession(Date.now());
         }
     } catch (err) {
         console.error("[useVisitorLog] visit failed:", err);
@@ -95,6 +101,9 @@ export function useVisitorLog() {
         // A browser run by a script, as link scanners are, says so
         if (navigator.webdriver) return;
 
+        const endpoint = visitEndpoint();
+        if (!endpoint) return;
+
         // Development logs every load, so a reload is a new visit to test
         if (process.env.NODE_ENV !== "development") {
             // Storage access throws when site data is blocked; an uncaught
@@ -102,7 +111,10 @@ export function useVisitorLog() {
             try {
                 // A tagged link counts even in a tab that's been here: it's
                 // how they came this time. Its tag is gone on a reload.
-                if (sessionStorage.getItem("__visited") && via === null) return;
+                if (sessionStorage.getItem("__visited") && via === null) {
+                    restoreSession(endpoint);
+                    return;
+                }
 
                 sessionStorage.setItem("__visited", "1");
             } catch {
@@ -110,7 +122,7 @@ export function useVisitorLog() {
             }
         }
 
-        const endpoint = visitEndpoint();
-        if (endpoint) logVisit(endpoint, via);
+        forgetSession();
+        logVisit(endpoint, via);
     }, []);
 }

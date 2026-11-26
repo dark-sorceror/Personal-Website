@@ -18,7 +18,8 @@ const TYPES = {
 };
 
 // Test the production export without starting a server. SITE_URL optionally
-// targets a running preview while debugging; external services stay offline.
+// targets a running preview with normal network access. External services
+// are blocked only in the static-export mode below.
 export async function siteUrl(context) {
     if (process.env.SITE_URL) return process.env.SITE_URL;
     const origin = "http://site.local";

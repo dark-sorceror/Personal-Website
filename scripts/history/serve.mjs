@@ -34,6 +34,14 @@ const isDir = (p) => fs.existsSync(p) && fs.statSync(p).isDirectory();
  */
 export function pagesHandler(root, { prefix = "", log = false } = {}) {
     const base = path.resolve(root);
+    const contains = (file) => {
+        const relative = path.relative(base, file);
+        return (
+            relative !== ".." &&
+            !relative.startsWith(".." + path.sep) &&
+            !path.isAbsolute(relative)
+        );
+    };
 
     return (req, res) => {
         const url = new URL(req.url ?? "/", "http://localhost");
@@ -62,7 +70,7 @@ export function pagesHandler(root, { prefix = "", log = false } = {}) {
 
         const p = path.join(base, rel);
 
-        if (!p.startsWith(base)) return notFound();
+        if (!contains(p)) return notFound();
         if (isFile(p)) return send(p);
         if (isDir(p) && !rel.endsWith("/")) {
             res.writeHead(301, {
@@ -73,8 +81,8 @@ export function pagesHandler(root, { prefix = "", log = false } = {}) {
         }
         if (isFile(path.join(p, "index.html")))
             return send(path.join(p, "index.html"));
-        if (isFile(p.replace(/\/$/, "") + ".html"))
-            return send(p.replace(/\/$/, "") + ".html");
+        const html = p.replace(/\/$/, "") + ".html";
+        if (contains(html) && isFile(html)) return send(html);
         notFound();
     };
 }
