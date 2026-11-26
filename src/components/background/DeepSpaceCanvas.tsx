@@ -11,7 +11,13 @@ import {
 } from "./deepSpace";
 import styles from "./deepSpace.module.css";
 
-export function DeepSpaceCanvas() {
+export function DeepSpaceCanvas({
+    animated: animatedOverride,
+    onReady,
+}: {
+    animated?: boolean;
+    onReady?: () => void;
+} = {}) {
     const dustRef = useRef<HTMLCanvasElement>(null);
     const starsRef = useRef<HTMLCanvasElement>(null);
     const clock = useRef(0);
@@ -25,6 +31,7 @@ export function DeepSpaceCanvas() {
         const compact = matchMedia(COMPACT_LAYOUT_QUERY);
         const reduced = matchMedia("(prefers-reduced-motion: reduce)");
         let mode: keyof typeof PALETTES = "dark";
+        let announced = false;
         let width = 0,
             height = 0,
             dpr = 1,
@@ -147,6 +154,10 @@ export function DeepSpaceCanvas() {
             canvas.dataset.phase = phase.toFixed(5);
             canvas.dataset.ready = "true";
             canvas.dataset.palette = mode;
+            if (!announced) {
+                announced = true;
+                onReady?.();
+            }
         };
 
         const resize = () => {
@@ -204,7 +215,7 @@ export function DeepSpaceCanvas() {
             cancelAnimationFrame(frame);
             frame = 0;
             previous = 0;
-            animated = !compact.matches && !reduced.matches;
+            animated = (animatedOverride ?? true) && !reduced.matches;
             canvas.dataset.animated = String(animated);
             if (animated && !document.hidden && onScreen)
                 frame = requestAnimationFrame(tick);
@@ -255,7 +266,7 @@ export function DeepSpaceCanvas() {
             window.removeEventListener("resize", resize);
             document.removeEventListener("visibilitychange", visibility);
         };
-    }, []);
+    }, [animatedOverride, onReady]);
 
     return (
         <>

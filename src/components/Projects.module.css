@@ -143,8 +143,7 @@
     text-decoration-color: currentColor;
 }
 
-/* A whole 9px under the desktop zoom, so Safari doesn't shave the edge off
-   a fraction of a pixel. Phones shrink the text, so the mark follows. */
+/* A whole 9px under the desktop zoom avoids fractional clipping in Safari. */
 .source svg {
     flex: none;
     width: 12.5px;
@@ -154,13 +153,35 @@
 @media (width <= 640px),
     (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
     .source svg {
-        width: 9px;
-        height: 9px;
+        width: 13px;
+        height: 13px;
+    }
+    .source {
+        min-height: 44px;
+        margin-top: 4px;
+        font-size: var(--mobile-meta, 0.75rem);
+        overflow-wrap: anywhere;
+    }
+    .count,
+    .award {
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0;
+        line-height: 1.4;
+    }
+    .award {
+        max-width: calc(100% - 16px);
+        text-transform: none;
+        padding: 3px 7px;
+    }
+    .summary {
+        font-size: var(--mobile-reading, 0.875rem);
+        line-height: 1.65;
     }
 
     .grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 32px;
+        gap: 36px;
     }
 
     .featured {

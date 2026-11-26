@@ -1,0 +1,179 @@
+/* Desktop retains the inline resume ledger. */
+.headline,
+.role,
+.company,
+.description,
+.badge {
+    display: contents;
+}
+.mobileList {
+    display: none;
+}
+
+@media (width <= 640px),
+    (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
+    .desktopList {
+        display: none;
+    }
+    .mobileList {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .mobileSummary {
+        display: grid;
+        grid-template-columns: 26px minmax(0, 1fr);
+        align-items: start;
+        column-gap: 12px;
+        min-height: 44px;
+        padding-right: 24px;
+    }
+    .mobileEntry {
+        position: relative;
+    }
+    .mobileToggle {
+        position: absolute;
+        top: -10px;
+        /* Keep the 44px hit area outside the title's reserved right edge. */
+        right: -20px;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        list-style: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    .mobileToggle::-webkit-details-marker {
+        display: none;
+    }
+    .mobileToggle:focus-visible {
+        outline: 2px solid var(--link-color);
+        outline-offset: 6px;
+    }
+    .mobileLogo {
+        width: 26px;
+        height: 26px;
+        margin-top: 1px;
+        object-fit: contain;
+        border-radius: 3px;
+    }
+    .mobilePosition {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+    .mobileCompany {
+        font-family: var(--font-serif), Georgia, serif;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.45;
+        color: var(--link-color);
+    }
+    .mobileCompany a {
+        font-weight: inherit;
+        text-decoration: none;
+    }
+    .mobileCompany a:focus-visible,
+    .mobileCompany a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+    }
+    .external {
+        display: inline-block;
+        margin-left: 8px;
+        font-family: system-ui, sans-serif;
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: var(--text-muted);
+    }
+    .linkEnding {
+        white-space: nowrap;
+    }
+    .mobileRole {
+        margin-top: 2px;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--text-muted);
+    }
+    .mobileMeta {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 8px;
+        margin-top: 5px;
+        font-size: var(--mobile-meta, 0.75rem);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.5;
+        color: var(--text-muted);
+    }
+    .mobileMeta:empty {
+        display: none;
+    }
+    .mobilePlace::before {
+        content: "·";
+        margin-right: 8px;
+    }
+    .chevron {
+        color: var(--text-muted);
+        transition: transform 180ms ease;
+    }
+    .mobileDisclosure[open]:not([data-expanded="false"]) .chevron {
+        transform: rotate(90deg);
+    }
+    .disclosureContent {
+        overflow: hidden;
+    }
+    .mobileDetails {
+        margin-left: 38px;
+        padding-top: 10px;
+        font-size: var(--mobile-reading, 0.875rem);
+        line-height: 1.65;
+    }
+    .mobileHistory {
+        margin-top: 14px;
+    }
+    .historyLabel,
+    .historyDate {
+        font-size: var(--mobile-meta, 0.75rem);
+        line-height: 1.5;
+        color: var(--text-muted);
+    }
+    .historyList {
+        margin: 9px 0 0 3px;
+        padding: 0 0 0 14px;
+        border-left: 1px solid var(--accent-line);
+        list-style: none;
+    }
+    .historyList li {
+        position: relative;
+        padding-bottom: 8px;
+    }
+    .historyList li:last-child {
+        padding-bottom: 0;
+    }
+    .historyList li::before {
+        content: "";
+        position: absolute;
+        left: -17px;
+        top: 8px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--text-muted);
+        box-shadow: 0 0 0 3px var(--bg);
+    }
+    .historyTitle {
+        font-size: var(--mobile-reading, 0.875rem);
+    }
+    .historyDate {
+        margin-top: 3px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .chevron {
+        transition: none;
+    }
+}

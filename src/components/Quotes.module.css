@@ -35,10 +35,25 @@
 @media (width <= 640px),
     (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
     .quote {
+        position: relative;
+        z-index: 1;
         flex: none;
-        align-self: flex-end;
+        align-self: flex-start;
         width: 100%;
         min-height: 0;
+        text-align: left;
+    }
+    .quote[data-shown] {
+        opacity: 1;
+    }
+    .text {
+        font-family: var(--font-serif), Georgia, serif;
+        font-size: var(--mobile-reading, 0.875rem);
+        line-height: 1.65;
+        color: var(--text-muted);
+    }
+    .author {
+        font-size: var(--mobile-meta, 0.75rem);
     }
 }
 

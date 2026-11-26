@@ -1,0 +1,186 @@
+.dock {
+    display: none;
+}
+
+@media (width <= 640px),
+    (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
+    .dock {
+        position: fixed;
+        z-index: 100;
+        --dock-motion: 400ms cubic-bezier(0.22, 0.8, 0.32, 1);
+        /* A stable host keeps centering and hit targets independent of the
+           glass surface's compositor animation. */
+        inset-inline: 0;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        margin-inline: auto;
+        width: 303px;
+        max-width: calc(100vw - 24px);
+        height: 52px;
+        display: block;
+        animation: dock-arrive 600ms ease 640ms backwards;
+    }
+    .surface {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        transform-origin: center bottom;
+        transition: transform var(--dock-motion);
+        border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--bg) 44%, transparent);
+        -webkit-backdrop-filter: blur(30px) saturate(1.7);
+        backdrop-filter: blur(30px) saturate(1.7);
+        box-shadow:
+            0 6px 24px rgb(0 0 0 / 0.12),
+            inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
+    }
+    .controls {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+        padding: 2px 3px;
+    }
+    .controls > * {
+        transition:
+            transform var(--dock-motion),
+            opacity 200ms ease;
+    }
+    /* The last two controls share one group, with no extra gap between them. */
+    .actions {
+        display: flex;
+        width: 88px;
+        flex: none;
+    }
+    .controls > :nth-child(1) {
+        --shift: 2.5;
+    }
+    .controls > :nth-child(2) {
+        --shift: 1.5;
+    }
+    .controls > :nth-child(3) {
+        --shift: 0.5;
+    }
+    .controls > :nth-child(4) {
+        --shift: -0.5;
+    }
+    .controls > :nth-child(5) {
+        --shift: -1.5;
+    }
+    .controls > :nth-child(6) {
+        --shift: -2.5;
+    }
+    .controls > a,
+    .actions > button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        flex: none;
+        border-radius: 50%;
+        opacity: 0.85;
+    }
+    .dock svg {
+        width: 18px;
+        height: 18px;
+    }
+    .actions > button {
+        transition:
+            color 180ms ease,
+            opacity 180ms ease;
+    }
+    .backToTop {
+        border: 0;
+        padding: 0;
+        background: none;
+        color: var(--text);
+        cursor: pointer;
+    }
+    .dock .progressIcon {
+        width: 28px;
+        height: 28px;
+    }
+    .progressTrack {
+        stroke: var(--accent-line);
+        stroke-width: 1.2;
+    }
+    .progressRing {
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 120ms linear;
+        transform: rotate(-90deg);
+        transform-origin: 14px 14px;
+    }
+    .upArrow {
+        opacity: 0;
+        transform: translateY(3px);
+        transition:
+            opacity 180ms ease,
+            transform 180ms ease;
+        stroke: currentColor;
+        stroke-width: 1.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .dock[data-page-complete] .backToTop {
+        color: var(--link-color);
+        opacity: 1;
+    }
+    .dock[data-page-complete] .upArrow {
+        opacity: 1;
+        transform: none;
+        /* Let the ring finish filling before the arrow enters. */
+        transition-delay: 120ms;
+    }
+    :global(html:not([data-page-scrolled])) .backToTop {
+        opacity: 0.35;
+    }
+    .controls > a:focus-visible,
+    .actions > button:focus-visible {
+        outline: 2px solid var(--link-color);
+        outline-offset: 2px;
+    }
+    .divider {
+        width: 1px;
+        height: 18px;
+        flex: none;
+        background: var(--accent-line);
+    }
+    :global(html[data-dock-condensed])
+        .dock:not(:has(:focus-visible))
+        .surface {
+        transform: scale(var(--dock-scale, 1), calc(48 / 52));
+    }
+    :global(html[data-dock-condensed])
+        .dock:not(:has(:focus-visible))
+        .controls
+        > * {
+        transform: translate(calc(var(--shift) * var(--dock-gap, 0px)), 2px);
+    }
+}
+
+@keyframes dock-arrive {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dock,
+    .surface,
+    .controls > *,
+    .actions > button,
+    .upArrow,
+    .progressRing {
+        animation: none;
+        transition: none;
+    }
+}

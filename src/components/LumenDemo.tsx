@@ -27,8 +27,7 @@ type Tile = {
 // The map is laid out by hand rather than squarified, so every label fits:
 // three columns, each as wide as its tokens, and in each a tile over a row
 // of smaller ones. The rows are never shorter than their labels need and
-// share what's left: evenly on a desktop's wide card, 2:3 on a phone's,
-// where the row that lights up gets the room. Heights aren't to scale.
+// share what's left evenly. Heights aren't to scale.
 type Column = { top: Tile; below: Tile[] };
 
 // The timeline, in ms. What it already held lands tile by tile, by where
@@ -138,6 +137,8 @@ const COLUMNS: Column[] = [
 
 const tilesOf = (column: Column) => [column.top, ...column.below];
 const TILES = COLUMNS.flatMap(tilesOf);
+const TOTAL_ITEMS = TILES.reduce((sum, tile) => sum + tile.items, 0);
+const TOTAL_TOKENS = TILES.reduce((sum, tile) => sum + tile.tokens, 0);
 // The columns' widths, by tokens
 const WIDTHS = COLUMNS.map(
     (column) =>
@@ -161,6 +162,21 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (t: number) => 1 - (1 - t) ** 3;
 const size = (tokens: number) =>
     tokens < 500 ? `≈${tokens}` : `≈${(tokens / 1000).toFixed(1)}k`;
+
+// Reserve the final count's width so every increment only lays out the
+// positioned number, without measuring the whole nested preview again.
+function Count({ value, total }: { value: number; total: number }) {
+    return (
+        <b className={styles.counter}>
+            <span className={styles.counterSize}>
+                {total.toLocaleString("en-US")}
+            </span>
+            <span className={styles.counterValue}>
+                {value.toLocaleString("en-US")}
+            </span>
+        </b>
+    );
+}
 
 export function LumenDemo({
     onOpenGallery,
@@ -229,23 +245,34 @@ export function LumenDemo({
 
     // Text typed out to n characters. The rest is laid out but hidden, so
     // each line wraps to its full height from the first frame and the map
-    // above never moves; the quoted passage is marked once the Quotes light
-    // comes on.
+    // above never moves. Keep text nodes stable and reveal characters through
+    // visibility; slicing text each frame forced expensive intrinsic layouts.
+    // The quoted passage is marked once the Quotes light comes on.
     const typed = (text: string, n: number) => {
         const i = text.indexOf(QUOTE);
         const cuts = [0, i, i + QUOTE.length, text.length];
         const quoted = lit(2) > 0.5;
         return cuts.slice(1).map((end, k) => {
-            const shown = Math.max(cuts[k], Math.min(end, n));
             return (
                 <span
                     key={k}
                     className={k === 1 && quoted ? styles.quote : undefined}
                 >
-                    {text.slice(cuts[k], shown)}
-                    <span className={styles.untyped}>
-                        {text.slice(shown, end)}
-                    </span>
+                    {Array.from(
+                        text.slice(cuts[k], end),
+                        (character, offset) => (
+                            <span
+                                key={offset}
+                                className={
+                                    cuts[k] + offset < n
+                                        ? undefined
+                                        : styles.untyped
+                                }
+                            >
+                                {character}
+                            </span>
+                        ),
+                    )}
                 </span>
             );
         });
@@ -289,11 +316,11 @@ export function LumenDemo({
                     className={styles.takeaway}
                     style={{ ["--closed" as string]: closed }}
                 >
-                    Had <b>{items}</b> items
+                    Had <Count value={items} total={TOTAL_ITEMS} /> items
                     <span className={styles.swap}>
                         <span className={styles.tokens}>
                             {"\u00a0· "}
-                            <b>{tokens.toLocaleString("en-US")}</b> tokens
+                            <Count value={tokens} total={TOTAL_TOKENS} /> tokens
                         </span>
                         <span style={{ opacity: closed }}>
                             {"\u00a0· "}

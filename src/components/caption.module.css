@@ -19,3 +19,19 @@
     text-transform: uppercase;
     color: var(--text-muted);
 }
+
+@media (width <= 640px),
+    (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
+    .title {
+        font-family: var(--font-serif), Georgia, serif;
+        font-size: var(--mobile-heading, 1rem);
+        line-height: 1.45;
+    }
+    .byline {
+        font-size: 0.875rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        line-height: 1.5;
+        text-transform: none;
+    }
+}

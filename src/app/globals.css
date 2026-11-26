@@ -48,6 +48,8 @@ html {
     min-height: 100%;
     min-height: 100dvh;
     background-color: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 @media (width > 640px) and (pointer: fine),
@@ -88,11 +90,6 @@ body {
     mask-image: linear-gradient(to right, #000, transparent);
 }
 
-/* The phone's link dock */
-.sidebar {
-    --nav-surface: color-mix(in srgb, var(--text) 6%, var(--bg));
-}
-
 /* Vertical divider to the right of the desktop sidebar. A border with a
    fading mask, like the section label lines, so the zoom can't round it
    away. */
@@ -116,10 +113,9 @@ body {
     (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
     html {
         zoom: 1;
-        font-size: 65%;
+        font-size: 100%;
     }
     html[data-backdrop="space"] {
-        font-size: 87.5%;
         --text-muted: rgba(255, 255, 255, 0.64);
     }
     html[data-backdrop="space"][data-theme="light"] {
@@ -133,29 +129,33 @@ body {
         overflow-x: hidden;
     }
 
-    .sidebar::after {
-        display: none;
+    [data-page-shell] main {
+        font-family: system-ui, sans-serif;
     }
-
-    /* Reading down the page, the dock moves closer to the bottom edge
-       (see DockScroll) while retaining full-size touch targets */
-    .sidebar {
-        transform-origin: 50% 100%;
-        transition:
-            transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
-            box-shadow 0.4s ease;
+    [data-home-identity] h1 {
+        font-family: var(--font-serif), Georgia, serif;
     }
-
-    html[data-dock-condensed] .sidebar:not(:focus-within) {
-        transform: translateY(4px);
-        box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.4);
+    [data-page-shell] main > section {
+        margin-bottom: 36px;
     }
-}
-
-@media (width <= 640px) and (prefers-reduced-motion: reduce),
-    (width <= 1024px) and (height <= 500px) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
-    .sidebar {
-        transition: none;
+    .section-label {
+        margin-bottom: 20px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--text);
+    }
+    .section-label::after {
+        display: block;
+        margin-left: 4px;
+        border-color: color-mix(in srgb, var(--text-muted) 20%, transparent);
+    }
+    .mobile-location {
+        margin-top: 10px;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--text-muted);
     }
 }
 
@@ -164,7 +164,7 @@ body {
 .lightbox {
     position: fixed;
     inset: 0;
-    /* Above the phone's fixed nav pill (100) */
+    /* Above the background controls */
     z-index: 200;
     display: flex;
     align-items: center;
@@ -391,6 +391,13 @@ body {
     border-color: var(--link-color);
 }
 
+@media (width <= 640px) and (prefers-reduced-motion: reduce),
+    (width <= 1024px) and (height <= 500px) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
+    .lightbox {
+        animation: none;
+    }
+}
+
 @media (width <= 640px),
     (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
     .lightbox {
@@ -400,6 +407,20 @@ body {
     .lightbox-close {
         min-width: 44px;
         min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+    .lightbox-close svg {
+        display: block;
+        width: 22px;
+        height: 22px;
+    }
+    .lightbox-close:focus-visible {
+        outline: 2px solid var(--link-color);
+        outline-offset: 2px;
     }
 
     .lightbox-frame {

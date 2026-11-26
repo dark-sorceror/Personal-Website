@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { ExperienceDisclosure } from "./ExperienceDisclosure";
 
 import { InlineLink } from "@/components/InlineLink";
 import {
@@ -6,6 +7,7 @@ import {
     type Entry,
     type Role,
 } from "@/components/experienceData";
+import styles from "./Experience.module.css";
 
 // Small-caps sans for dates and places, matching the section labels
 const metaClassName =
@@ -26,22 +28,27 @@ function Logo({ src, alt }: { src: string; alt: string }) {
 // "Position @ [logo] Company (badge)"
 function Headline({ entry }: { entry: Entry }) {
     return (
-        <>
-            {entry.roles[0].title} @{" "}
-            <Logo src={entry.logo} alt={entry.company} />
-            {entry.href ? (
-                <InlineLink href={entry.href}>{entry.company}</InlineLink>
-            ) : (
-                entry.company
-            )}
+        <span className={styles.headline}>
+            <span className={styles.role}>{entry.roles[0].title}</span>
+            <span className={styles.separator}> @ </span>
+            <span className={styles.company}>
+                <Logo src={entry.logo} alt={entry.company} />
+                {entry.href ? (
+                    <InlineLink href={entry.href}>{entry.company}</InlineLink>
+                ) : (
+                    entry.company
+                )}
+            </span>
             {entry.badge && (
-                <>
+                <span className={styles.badge}>
                     {" "}
-                    ( <Logo src={entry.badge.logo} alt={entry.badge.alt} />
-                    {entry.badge.text})
-                </>
+                    <span className={styles.badgeParen}>( </span>
+                    <Logo src={entry.badge.logo} alt={entry.badge.alt} />
+                    {entry.badge.text}
+                    <span className={styles.badgeParen}>)</span>
+                </span>
             )}
-        </>
+        </span>
     );
 }
 
@@ -54,9 +61,7 @@ function Meta({ role }: { role: Role }) {
     if (!dates && !role.location) return <span />;
 
     return (
-        <p
-            className={`${metaClassName} whitespace-nowrap leading-[1.6] phone:mt-[4px] phone:whitespace-normal phone:leading-[1.4]`}
-        >
+        <p className={`${metaClassName} whitespace-nowrap leading-[1.6]`}>
             {dates}
             {role.location && (
                 <span className="block font-normal phone:inline phone:font-semibold phone:before:content-['_·_']">
@@ -77,18 +82,23 @@ function LedgerItem({ entry }: { entry: Entry }) {
     const [current, ...earlier] = entry.roles;
 
     return (
-        <li className="pl-[6px] phone:pl-0">
+        <li className="pl-[6px]">
             <div className="grid grid-cols-[minmax(0,1fr)_152px] items-baseline gap-x-[32px] phone:block">
                 <div>
                     <p>
                         <Headline entry={entry} />
-                        {entry.description && <> — {entry.description}</>}
+                        {entry.description && (
+                            <span className={styles.description}>
+                                <span className={styles.separator}> — </span>
+                                {entry.description}
+                            </span>
+                        )}
                     </p>
                 </div>
                 <Meta role={current} />
                 {earlier.map((role) => (
                     <Fragment key={role.title}>
-                        <div className="mt-[6px] border-l border-(--accent-line) pl-[16px] text-base text-(--text-muted) phone:mt-[8px] phone:border-0 phone:pl-0">
+                        <div className="mt-[6px] border-l border-(--accent-line) pl-[16px] text-base text-(--text-muted)">
                             <p>
                                 <span className="italic">prev.</span>{" "}
                                 {role.title}
@@ -102,16 +112,115 @@ function LedgerItem({ entry }: { entry: Entry }) {
     );
 }
 
-// Phones drop the bullets so entries sit flush with the section label
+// Native disclosure keeps the phone overview short while preserving every
+// description and earlier role for touch and keyboard users.
+function MobileLedgerItem({ entry }: { entry: Entry }) {
+    const [current, ...earlier] = entry.roles;
+    const expandable = Boolean(entry.description || earlier.length);
+    const dates = formatDates(current);
+    const description = entry.description
+        ? entry.description[0].toUpperCase() + entry.description.slice(1)
+        : undefined;
+    const companyLabel = entry.badge
+        ? `${entry.company} (${entry.badge.text})`
+        : entry.company;
+    const lastSpace = companyLabel.lastIndexOf(" ");
+    const linkPrefix = entry.badge
+        ? `${entry.company} `
+        : companyLabel.slice(0, lastSpace + 1);
+    const linkEnding = entry.badge
+        ? `(${entry.badge.text})`
+        : companyLabel.slice(lastSpace + 1);
+
+    return (
+        <li className={styles.mobileEntry}>
+            <div className={styles.mobileSummary}>
+                <img
+                    className={styles.mobileLogo}
+                    src={entry.logo}
+                    alt=""
+                    width={26}
+                    height={26}
+                />
+                <div className={styles.mobilePosition}>
+                    <span className={styles.mobileCompany}>
+                        {entry.href ? (
+                            <InlineLink href={entry.href}>
+                                {linkPrefix}
+                                <span className={styles.linkEnding}>
+                                    {linkEnding}
+                                    <span
+                                        className={styles.external}
+                                        aria-hidden="true"
+                                    >
+                                        ↗
+                                    </span>
+                                </span>
+                            </InlineLink>
+                        ) : (
+                            companyLabel
+                        )}
+                    </span>
+                    <span className={styles.mobileRole}>{current.title}</span>
+                    <span className={styles.mobileMeta}>
+                        {dates && <span>{dates}</span>}
+                        {current.location && (
+                            <span
+                                className={
+                                    dates ? styles.mobilePlace : undefined
+                                }
+                            >
+                                {current.location}
+                            </span>
+                        )}
+                    </span>
+                </div>
+            </div>
+            {expandable && (
+                <ExperienceDisclosure label={"Details for " + entry.company}>
+                    {description && <p>{description}</p>}
+                    {earlier.length > 0 && (
+                        <div className={styles.mobileHistory}>
+                            <p className={styles.historyLabel}>Earlier roles</p>
+                            <ol className={styles.historyList}>
+                                {earlier.map((role) => (
+                                    <li key={role.title}>
+                                        <p className={styles.historyTitle}>
+                                            {role.title}
+                                        </p>
+                                        <p className={styles.historyDate}>
+                                            {formatDates(role)}
+                                            {role.location &&
+                                                " · " + role.location}
+                                        </p>
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
+                    )}
+                </ExperienceDisclosure>
+            )}
+        </li>
+    );
+}
+
+// The desktop ledger keeps the original alignment and bullets.
 const listClassName =
-    "list-disc pl-[18px] ml-[16px] flex flex-col gap-[16px] text-lg leading-relaxed phone:ml-0 phone:list-none phone:gap-[20px] phone:pl-0";
+    "list-disc pl-[18px] ml-[16px] flex flex-col gap-[16px] text-lg leading-relaxed phone:ml-0 phone:list-none phone:pl-0";
 
 export function ExperienceList({ entries }: { entries: Entry[] }) {
     return (
-        <ul className={listClassName}>
-            {entries.map((e) => (
-                <LedgerItem key={e.company} entry={e} />
-            ))}
-        </ul>
+        <>
+            <ul className={`${listClassName} ${styles.desktopList}`}>
+                {entries.map((e) => (
+                    <LedgerItem key={e.company} entry={e} />
+                ))}
+            </ul>
+            <ul className={styles.mobileList}>
+                {entries.map((e) => (
+                    <MobileLedgerItem key={e.company} entry={e} />
+                ))}
+            </ul>
+        </>
     );
 }

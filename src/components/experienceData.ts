@@ -2,8 +2,7 @@ export type Role = {
     title: string;
     start: string; // "Sep 2026"
     end?: string; // omitted while ongoing
-    // Shown under the dates. Left off where the name already says it,
-    // like McMaster University in Hamilton.
+    // Always visible with the role's dates, including on mobile.
     location?: string;
 };
 
@@ -44,7 +43,13 @@ export const CURRENTLY: Entry[] = [
             "building infrastructure that lets AI agents debug and fix themselves",
     },
     {
-        roles: [{ title: "Co-Founder", start: "Nov 2025" }],
+        roles: [
+            {
+                title: "Co-Founder",
+                start: "Nov 2025",
+                location: "Hamilton, ON",
+            },
+        ],
         company: "ML³ Labs",
         href: "https://ml3labs.com/",
         logo: "/media/logos/ml3-labs.png",
@@ -70,7 +75,9 @@ export const CURRENTLY: Entry[] = [
             "500 Hz IMU acquisition and a distributed CAN network for a powered exoskeleton",
     },
     {
-        roles: [{ title: "AI/ML", start: "Nov 2025" }],
+        roles: [
+            { title: "AI/ML", start: "Nov 2025", location: "Hamilton, ON" },
+        ],
         company: "McMaster EcoCAR",
         href: "https://www.macecocar.ca",
         logo: "/media/logos/mcmaster-ecocar.jpg",
@@ -83,6 +90,7 @@ export const CURRENTLY: Entry[] = [
                 title: "Software Engineering",
                 start: "Sep 2025",
                 end: "Apr 2029",
+                location: "Hamilton, ON",
             },
         ],
         company: "McMaster University",
@@ -107,14 +115,21 @@ export const PREVIOUSLY: Entry[] = [
             "6th of 200 teams at Canada's largest VEX tournament; built the full autonomous nav stack in C/C++",
     },
     {
-        roles: [{ title: "Robotics Coach", start: "" }],
+        roles: [
+            { title: "Robotics Coach", start: "", location: "Calgary, AB" },
+        ],
         company: "Western Mechatronics",
         href: "https://www.westernmech.ca/",
         logo: "/media/logos/western-mechatronics.png",
     },
     {
         roles: [
-            { title: "Diploma Programme", start: "Sep 2022", end: "May 2025" },
+            {
+                title: "Diploma Programme",
+                start: "Sep 2022",
+                end: "May 2025",
+                location: "Calgary, AB",
+            },
         ],
         company: "International Baccalaureate",
         logo: "/media/logos/ib.png",

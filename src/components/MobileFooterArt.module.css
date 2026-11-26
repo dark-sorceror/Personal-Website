@@ -1,0 +1,36 @@
+.study {
+    display: none;
+}
+
+@media (width <= 640px),
+    (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
+    .study {
+        display: block;
+        position: relative;
+        width: 100%;
+        margin-top: -92px;
+        /* Leave room for the island and the device's safe area. */
+        padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+    .ground {
+        position: relative;
+        left: 50%;
+        width: 100vw;
+        height: 240px;
+        margin-left: -50vw;
+        pointer-events: none;
+        overflow: hidden;
+        mask-image: linear-gradient(
+            transparent,
+            #000 20%,
+            #000 68%,
+            transparent
+        );
+        -webkit-mask-image: linear-gradient(
+            transparent,
+            #000 20%,
+            #000 68%,
+            transparent
+        );
+    }
+}

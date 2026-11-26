@@ -58,7 +58,9 @@ html[data-theme-fading] {
 html[data-theme-fading] body,
 html[data-theme-fading]
     body
-    *:not([data-theme-icon] *):not([data-theme-follow]),
+    *:not([data-theme-icon] *):not([data-theme-follow]):not(
+        [data-theme-follow] *
+    ),
 html[data-theme-fading] *::before,
 html[data-theme-fading] *::after {
     transition: none !important;

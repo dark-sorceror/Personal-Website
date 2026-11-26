@@ -6,8 +6,7 @@
    background so the map reads as quiet glass; the tiles the
    reply drew on go to full strength, and the rest recede under a hatch. */
 
-/* A little taller than a cover's 16:10 on a desktop, for room between the
-   lines; a phone's card is narrower, so it stands taller still */
+/* Keep portrait previews compact; short landscape screens use a wider frame. */
 .card {
     --aspect: 3 / 2;
 }
@@ -42,6 +41,20 @@
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     color: var(--text);
+}
+
+.counter {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+}
+.counterSize {
+    visibility: hidden;
+}
+.counterValue {
+    position: absolute;
+    inset: 0;
+    text-align: right;
 }
 
 /* The closing tally takes the token count's place */
@@ -94,13 +107,6 @@
     /* Never shorter than their labels; any room to spare is shared */
     grid-template-rows: minmax(min-content, 1fr) minmax(min-content, 1fr);
     gap: clamp(2px, 0.5cqi, 4px);
-}
-
-@media (width <= 640px),
-    (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
-    .map {
-        grid-template-rows: minmax(min-content, 2fr) minmax(min-content, 3fr);
-    }
 }
 
 /* The smaller tiles under a column's top one, as wide as their tokens */
@@ -183,12 +189,10 @@
     color: var(--text);
 }
 
-/* The narrowest phones can't fit three columns of labels at full size,
-   so there they come down a step and sit tighter */
+/* A little less padding keeps the narrowest phone's map readable. */
 @media (width < 379px) {
     .label {
         padding: 2px 3px;
-        font-size: 0.9rem;
     }
 }
 
@@ -254,4 +258,47 @@
     font-weight: 600;
     white-space: nowrap;
     color: var(--link-color);
+}
+
+/* Compact covers keep the context map and evidence summary in view.
+   The full exchange remains in the replay's accessible description. */
+@media (width <= 640px),
+    (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
+    .takeaway {
+        white-space: normal;
+        overflow: visible;
+        line-height: 1.5;
+    }
+    .swap {
+        max-width: 100%;
+        vertical-align: top;
+    }
+    .row {
+        flex-direction: column;
+    }
+    .row .tile {
+        flex-basis: auto;
+    }
+    .label {
+        font-size: clamp(0.75rem, 3.35vw, 0.8125rem);
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+    .added .label {
+        overflow-wrap: normal;
+    }
+    .size,
+    .tag {
+        font-size: 0.75rem;
+    }
+    .message,
+    .reply {
+        display: none;
+    }
+}
+
+@media (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
+    .card {
+        --aspect: 16 / 9;
+    }
 }

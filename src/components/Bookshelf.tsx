@@ -14,7 +14,7 @@ export function Bookshelf() {
             <ul className={styles.shelf}>
                 {BOOKS.map((book) => (
                     <li key={book.cover} className={styles.book}>
-                        {/* The title is printed right below, so the cover is decorative */}
+                        {/* Captions remain available to screen readers on mobile. */}
                         <img
                             src={book.cover}
                             alt=""

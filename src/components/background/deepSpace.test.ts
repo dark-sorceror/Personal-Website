@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSpaceField, dustAt, TAU, vignette } from "./deepSpace";
+import { createSpaceField, dustAt, TAU } from "./deepSpace";
 
 describe("deep-space field", () => {
     it("keeps the original star positions stable across redraws", () => {
@@ -18,7 +18,7 @@ describe("deep-space field", () => {
     });
 
     it("partitions backing pixels without gaps between glyphs", () => {
-        const { cells } = createSpaceField(390, 172, 2, true);
+        const { cells } = createSpaceField(390, 844, 2, true);
         for (let i = 1; i < cells.length; i++) {
             if (cells[i].y === cells[i - 1].y)
                 expect(cells[i - 1].x + cells[i - 1].width).toBe(cells[i].x);
@@ -34,11 +34,21 @@ describe("deep-space field", () => {
         expect(cells[0].opacity).toBe(1);
     });
 
-    it("fades the mobile vignette at its edges", () => {
-        expect(vignette(195, 86, 390, 172)).toBe(1);
-        expect(vignette(195, 172, 390, 172)).toBe(0);
-        expect(vignette(0, 86, 390, 172)).toBe(0);
-        expect(vignette(195, 0, 390, 172)).toBe(0);
+    it("covers the mobile viewport while keeping the reading column quiet", () => {
+        const { cells, stars } = createSpaceField(390, 844, 1, true, {
+            left: 24,
+            right: 366,
+        });
+        expect(cells.every((cell) => cell.opacity > 0)).toBe(true);
+        expect(
+            cells.find((cell) => cell.x > 180 && cell.x < 200)!.opacity,
+        ).toBeCloseTo(0.45);
+        expect(Math.min(...stars.map((star) => star.y))).toBeLessThan(
+            844 * 0.05,
+        );
+        expect(Math.max(...stars.map((star) => star.y))).toBeGreaterThan(
+            844 * 0.95,
+        );
     });
 
     it("keeps dust bounded and the slow loop seamless", () => {

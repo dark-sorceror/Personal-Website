@@ -1,6 +1,4 @@
-/* One row of covers. The content column is sized to fit the whole row
-   on desktop; phones fold it into a two by two grid. Only uses
-   theme tokens shared by every version of globals.css. */
+/* One row of covers, with captions on desktop and a compact shelf on phones. */
 
 .scroller {
     --cover-h: 220px;
@@ -75,20 +73,34 @@
     }
 }
 
-/* Phones: two by two, so every cover shows without a sideways swipe */
+/* Phones: four covers resting on a shared shelf, without visible captions. */
 @media (width <= 640px),
     (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
     .scroller {
-        --cover-h: 176px;
         overflow: visible;
     }
 
     .shelf {
+        position: relative;
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 28px 20px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: end;
+        gap: 12px;
         width: auto;
-        padding: 0;
+        max-width: 440px;
+        padding: 8px 2px 12px;
+    }
+
+    .shelf::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 9px;
+        left: 0;
+        height: 2px;
+        border-radius: 1px;
+        background: color-mix(in srgb, var(--text-muted) 28%, var(--bg));
+        box-shadow: 0 4px 8px color-mix(in srgb, var(--text) 8%, transparent);
     }
 
     .book {
@@ -96,13 +108,20 @@
     }
 
     .cover {
-        align-self: flex-start;
-        max-width: 100%;
-        object-fit: contain;
-        object-position: left bottom;
+        width: 100%;
+        height: auto;
     }
 
-    .title {
-        margin-top: 12px;
+    .title,
+    .author {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
     }
 }

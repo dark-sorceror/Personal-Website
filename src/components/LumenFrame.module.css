@@ -75,9 +75,35 @@
 
 @media (width <= 640px),
     (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
+    .inner {
+        padding: 10px 12px 12px;
+        gap: 8px;
+    }
+    .header {
+        min-height: 28px;
+    }
+    .caption {
+        font-size: 0.75rem;
+        letter-spacing: 0.03em;
+        white-space: normal;
+    }
     .chip {
         min-height: 44px;
-        padding: 0 12px;
+        margin-block: -8px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        flex: none;
         font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--accent-line);
+    }
+    .chip:focus-visible {
+        outline: 2px solid var(--link-color);
+        outline-offset: 2px;
     }
 }

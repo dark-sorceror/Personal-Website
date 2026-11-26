@@ -33,19 +33,6 @@ export function dustAt(x: number, y: number) {
     return lane * noise(x * 25 + 60, y * 25 + 60) * 0.16;
 }
 
-export function vignette(x: number, y: number, width: number, height: number) {
-    const bottom = Math.max(
-        0,
-        Math.min(1, (y - height * 0.65) / (height * 0.35)),
-    );
-    const top = Math.max(0, Math.min(1, y / (height * 0.12)));
-    const side = Math.max(
-        0,
-        Math.min(1, x / (width * 0.035), (width - x) / (width * 0.035)),
-    );
-    return side * top * (1 - smooth(bottom));
-}
-
 export function createSpaceField(
     width: number,
     height: number,
@@ -74,9 +61,8 @@ export function createSpaceField(
                 sine: Math.sin(u * 3),
                 cosine: Math.cos(u * 3),
                 grain: hash(x / cellWidth, y / cellHeight),
-                opacity: compact
-                    ? vignette(x, y, width, height)
-                    : 1 - Math.min(fadeIn, fadeOut) * 0.68,
+                opacity:
+                    1 - Math.min(fadeIn, fadeOut) * (compact ? 0.55 : 0.68),
                 x: Math.round(x * dpr),
                 y: Math.round(y * dpr),
                 width: Math.round((x + cellWidth) * dpr) - Math.round(x * dpr),
@@ -94,11 +80,14 @@ export function createSpaceField(
             y,
             seed,
             big: seed > 0.965,
-            opacity: compact
-                ? vignette(x, y, width, height)
-                : x > left && x < right
-                  ? 0.22
-                  : 1,
+            opacity:
+                x > left && x < right
+                    ? compact
+                        ? 0.3
+                        : 0.22
+                    : compact
+                      ? 0.85
+                      : 1,
         };
     });
     return { cells, stars, cellWidth, cellHeight };
