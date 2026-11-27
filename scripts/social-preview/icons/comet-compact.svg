@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Compact pixel comet</title>
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <path d="M36 16h12v4h4v12h-4v4H36v-4h-4V20h4ZM24 32h8v8h-8ZM16 40h4v4h-4Z" fill="#f3f2ee"/>
+</svg>

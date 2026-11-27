@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Game of Life glider</title>
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <path d="M28 16h4v4h-4ZM32 16h4v4h-4ZM28 20h4v4h-4ZM32 20h4v4h-4ZM40 28h4v4h-4ZM44 28h4v4h-4ZM40 32h4v4h-4ZM44 32h4v4h-4ZM40 40h4v4h-4ZM44 40h4v4h-4ZM40 44h4v4h-4ZM44 44h4v4h-4Z" fill="#fff1d5"/>
+  <path d="M28 40h4v4h-4ZM32 40h4v4h-4ZM28 44h4v4h-4ZM32 44h4v4h-4Z" fill="#efbd7f"/>
+  <path d="M16 40h4v4h-4ZM20 40h4v4h-4ZM16 44h4v4h-4ZM20 44h4v4h-4Z" fill="#b96b65"/>
+</svg>

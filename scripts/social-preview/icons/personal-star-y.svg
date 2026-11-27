@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Star Y</title>
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <path d="M8 8h4v4h-4ZM12 8h4v4h-4ZM48 8h4v4h-4ZM52 8h4v4h-4ZM8 12h4v4h-4ZM12 12h4v4h-4ZM48 12h4v4h-4ZM52 12h4v4h-4ZM28 28h4v4h-4ZM32 28h4v4h-4ZM28 32h4v4h-4ZM32 32h4v4h-4Z" fill="#e5f5e9"/>
+  <path d="M16 16h4v4h-4ZM44 16h4v4h-4ZM20 20h4v4h-4ZM40 20h4v4h-4ZM24 24h4v4h-4ZM36 24h4v4h-4ZM28 36h4v4h-4ZM32 36h4v4h-4Z" fill="#a7dfcc"/>
+  <path d="M28 40h4v4h-4ZM32 40h4v4h-4ZM28 44h4v4h-4ZM32 44h4v4h-4Z" fill="#9ac6e7"/>
+  <path d="M28 48h4v4h-4ZM32 48h4v4h-4ZM28 52h4v4h-4ZM32 52h4v4h-4Z" fill="#b4ace8"/>
+</svg>

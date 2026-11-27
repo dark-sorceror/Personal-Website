@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Cutout H</title>
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <path d="M20 12h24v4h8v32h-8v4H20v-4h-8V16h8Z" fill="#add6ef"/>
+  <path d="M12 36h40v12h-8v4H20v-4h-8Z" fill="#a5a4e8"/>
+  <path d="M20 20h8v8h8v-8h8v24h-8v-8h-8v8h-8Z" fill="#141414"/>
+</svg>

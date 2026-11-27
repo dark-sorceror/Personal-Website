@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Folded Y</title>
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <path d="M12 15h10l11 16 11-16h10L37 39v11h-9V39Z" fill="#f3f2ee"/>
+  <path d="m12 15 16 24 5-8-11-16Z" fill="#a4a4ad"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Binary stars</title>
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <path d="M16 16h4v4h-4ZM12 20h4v4h-4ZM16 20h4v4h-4ZM20 20h4v4h-4ZM16 24h4v4h-4Z" fill="#fff1d5"/>
+  <path d="M44 36h4v4h-4ZM40 40h4v4h-4ZM44 40h4v4h-4ZM48 40h4v4h-4ZM44 44h4v4h-4Z" fill="#efbd7f"/>
+  <path d="M12 40h4v4h-4ZM12 44h4v4h-4ZM16 48h4v4h-4ZM20 48h4v4h-4ZM32 48h4v4h-4ZM36 48h4v4h-4ZM24 52h4v4h-4ZM28 52h4v4h-4Z" fill="#dc8d62"/>
+  <path d="M32 8h4v4h-4ZM36 8h4v4h-4ZM24 12h4v4h-4ZM28 12h4v4h-4ZM40 12h4v4h-4ZM44 12h4v4h-4ZM48 16h4v4h-4ZM48 20h4v4h-4ZM52 24h4v4h-4ZM52 28h4v4h-4ZM8 32h4v4h-4ZM8 36h4v4h-4Z" fill="#b96b65"/>
+</svg>

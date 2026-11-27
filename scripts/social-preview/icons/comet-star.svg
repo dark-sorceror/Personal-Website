@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Star head pixel comet</title>
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <path d="M40 8h8v8h8v8h-8v8h-8v-8h-8v-8h8ZM24 28h8v8h-8ZM16 36h8v8h-8ZM8 44h8v8H8Z" fill="#f3f2ee"/>
+  <path d="M12 28h4v4h-4ZM24 44h4v4h-4Z" fill="#9d9da6"/>
+</svg>

@@ -7,7 +7,7 @@ company and project headings use 16px Libre Baskerville; role descriptions use
 with accessible labels.
 
 The introduction beneath the name appears on both layouts. Its wording comes
-from `src/lib/site.json`, shared with the link-preview description. Earlier
+from `src/lib/site.json`, which also supplies the sharing metadata. Earlier
 mobile experience roles stay visible below the current position, indented with
 rounded L-shaped connectors. The dropdown expands only the work description,
 below the earlier roles so the role history stays together.
@@ -72,13 +72,23 @@ network access. Scripts print their generated report and screenshot locations.
 
 ## Link previews
 
-`src/lib/site.json` supplies the title, address, role and bio. The preview
-description puts the role first, then the bio. Open Graph and X use the existing
-192×192 `h.` favicon as matching PNG thumbnails, with descriptive alt text.
+`src/lib/site.json` supplies the title, address, role and homepage bio. The preview
+description contains only the role. Open Graph and X use matching 512×512
+New Horizon PNG thumbnails: a warm sunrise over a blue and green pixel Earth,
+with muted land patches and stepped ocean shading. This artwork is
+independent of the browser tab icon. Its source sketch is
+`scripts/social-preview/icons/horizon-blue.svg`.
+The browser tab and Apple touch icons use the Written `hy` signature, with an
+ivory `h` and warm peach `y`. The SVG, 192px PNG, 180px Apple icon, and ICO
+(16px, 32px, 48px) all use the same signature artwork.
 `twitter:card` is `summary`, so the metadata requests a compact text-and-thumbnail
 card instead of a large banner. Discord documents its layout selection in
 [Link Previews](https://docs.discord.com/developers/link-previews/overview#preview-layouts).
 Other sharing apps control their own image placement and may truncate text.
+The shared `themeColor` in `src/lib/site.json` sets Discord's accent strip to
+warm peach (`#E4B18D`), matching the signature's `y`. The root viewport emits
+this as `theme-color`, and the local Discord illustrations use the same value
+in both themes. Browsers may also use this metadata to tint their interface.
 
 Generate local Discord and X illustrations in dark and light interfaces:
 
@@ -87,13 +97,14 @@ npm run preview:cards
 node scripts/history/serve.mjs .social-preview --port 3002 --host 127.0.0.1
 ```
 
-The preview at `http://localhost:3002` shows the icon beside the text. The X
+The preview at `http://localhost:3002` compares personal tab icon concepts.
+Selecting one changes only the gallery's favicon and its tab illustrations;
+the Discord and X cards retain the chosen New Horizon artwork. The X
 section has a web/mobile switch to illustrate the description visibility in
 [X's archived summary-card reference](https://web.archive.org/web/20260128060618/https://developer.x.com/en/docs/x-for-websites/cards/overview/summary).
-Its role/bio line break is a formatting experiment; X may collapse the newlines
-already present in the description metadata.
 These are local illustrations, not live captures from sharing services. Generated files
-are ignored by Git and excluded from the site export. To copy the favicon into
-both sharing images and update their alt text, run `npm run preview:cards -- --apply`.
+are ignored by Git and excluded from the site export. The gallery copies the
+current `src/app/opengraph-image.png` into its local thumbnail without modifying
+the site's assets. Both sharing PNGs and their alt text live in `src/app/`.
 No running site or browser is required to generate the thumbnail or illustration.
 Rebuild to validate the final metadata.

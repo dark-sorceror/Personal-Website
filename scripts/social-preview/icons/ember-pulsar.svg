@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Pulsar</title>
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <path d="M28 20h4v4h-4ZM28 24h4v4h-4ZM32 24h4v4h-4ZM24 28h4v4h-4ZM28 28h4v4h-4ZM32 28h4v4h-4ZM36 28h4v4h-4ZM24 32h4v4h-4ZM28 32h4v4h-4ZM32 32h4v4h-4ZM36 32h4v4h-4ZM28 36h4v4h-4ZM32 36h4v4h-4ZM32 40h4v4h-4Z" fill="#fff1d5"/>
+  <path d="M24 16h4v4h-4ZM24 24h4v4h-4ZM36 24h4v4h-4ZM20 28h4v4h-4ZM40 28h4v4h-4ZM20 32h4v4h-4ZM40 32h4v4h-4ZM24 36h4v4h-4ZM36 36h4v4h-4ZM36 44h4v4h-4Z" fill="#efbd7f"/>
+  <path d="M20 12h4v4h-4ZM40 48h4v4h-4Z" fill="#dc8d62"/>
+  <path d="M16 8h4v4h-4ZM44 52h4v4h-4Z" fill="#b96b65"/>
+</svg>

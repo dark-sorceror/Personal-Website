@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Feedback orbit</title>
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <path d="M44 16h4v4h-4ZM48 16h4v4h-4ZM44 20h4v4h-4ZM48 20h4v4h-4ZM28 28h4v4h-4ZM32 28h4v4h-4ZM28 32h4v4h-4ZM32 32h4v4h-4Z" fill="#fff1d5"/>
+  <path d="M24 8h4v4h-4ZM28 8h4v4h-4ZM32 8h4v4h-4ZM36 8h4v4h-4ZM16 12h4v4h-4ZM20 12h4v4h-4ZM40 12h4v4h-4ZM44 12h4v4h-4ZM12 16h4v4h-4ZM16 16h4v4h-4ZM12 20h4v4h-4ZM28 24h4v4h-4ZM32 24h4v4h-4ZM52 24h4v4h-4ZM24 28h4v4h-4ZM36 28h4v4h-4ZM52 28h4v4h-4ZM24 32h4v4h-4ZM36 32h4v4h-4ZM52 32h4v4h-4ZM28 36h4v4h-4ZM32 36h4v4h-4Z" fill="#efbd7f"/>
+  <path d="M52 36h4v4h-4ZM48 40h4v4h-4ZM44 44h4v4h-4ZM48 44h4v4h-4ZM40 48h4v4h-4ZM44 48h4v4h-4ZM24 52h4v4h-4ZM28 52h4v4h-4ZM32 52h4v4h-4ZM36 52h4v4h-4Z" fill="#dc8d62"/>
+  <path d="M8 24h4v4h-4ZM8 28h4v4h-4ZM8 32h4v4h-4ZM8 36h4v4h-4ZM12 40h4v4h-4ZM12 44h4v4h-4ZM16 44h4v4h-4ZM16 48h4v4h-4ZM20 48h4v4h-4Z" fill="#b96b65"/>
+</svg>

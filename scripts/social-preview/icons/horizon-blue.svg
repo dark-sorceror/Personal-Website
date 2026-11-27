@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>New Horizon: Earth at sunrise</title>
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <path d="M44 8h4v4h-4ZM28 20h4v4h-4ZM32 20h4v4h-4ZM24 24h4v4h-4ZM28 24h4v4h-4ZM32 24h4v4h-4ZM36 24h4v4h-4ZM24 28h4v4h-4ZM28 28h4v4h-4ZM32 28h4v4h-4ZM36 28h4v4h-4Z" fill="#fff1d5"/>
+  <path d="M28 16h4v4h-4ZM32 16h4v4h-4ZM24 20h4v4h-4ZM36 20h4v4h-4ZM20 24h4v4h-4ZM40 24h4v4h-4ZM20 28h4v4h-4ZM40 28h4v4h-4Z" fill="#efbd7f"/>
+  <path d="M16 12h4v4h-4Z" fill="#b96b65"/>
+  <path d="M24 36h4v4h-4ZM36 36h4v4h-4Z" fill="#acd6dc"/>
+  <path d="M28 36h4v4h-4ZM32 36h4v4h-4Z" fill="#badfdf"/>
+  <path d="M16 40h4v4h-4ZM44 40h4v4h-4Z" fill="#86b7c6"/>
+  <path d="M20 40h4v4h-4ZM40 40h4v4h-4Z" fill="#99c9d1"/>
+  <path d="M36 40h4v4h-4Z" fill="#88bccb"/>
+  <path d="M28 40h4v4h-4ZM32 40h4v4h-4Z" fill="#91c4cf"/>
+  <path d="M12 44h4v4h-4ZM48 44h4v4h-4Z" fill="#6e9faf"/>
+  <path d="M44 44h4v4h-4Z" fill="#7eafbc"/>
+  <path d="M16 44h4v4h-4ZM20 44h4v4h-4Z" fill="#79bd85"/>
+  <path d="M24 44h4v4h-4ZM28 44h4v4h-4Z" fill="#8acb96"/>
+  <path d="M32 44h4v4h-4Z" fill="#74aabd"/>
+  <path d="M36 44h4v4h-4Z" fill="#70a3b8"/>
+  <path d="M40 44h4v4h-4Z" fill="#6b9fb4"/>
+  <path d="M8 48h4v4h-4ZM52 48h4v4h-4Z" fill="#4c7a92"/>
+  <path d="M12 48h4v4h-4ZM48 48h4v4h-4Z" fill="#54879b"/>
+  <path d="M16 48h4v4h-4Z" fill="#5ba675"/>
+  <path d="M20 48h4v4h-4ZM24 48h4v4h-4Z" fill="#69b581"/>
+  <path d="M36 48h4v4h-4Z" fill="#568da4"/>
+  <path d="M28 48h4v4h-4Z" fill="#6095aa"/>
+  <path d="M32 48h4v4h-4Z" fill="#5d91a8"/>
+  <path d="M40 48h4v4h-4Z" fill="#65ad7b"/>
+  <path d="M44 48h4v4h-4Z" fill="#589f70"/>
+  <path d="M8 52h4v4h-4ZM52 52h4v4h-4Z" fill="#37566f"/>
+  <path d="M12 52h4v4h-4ZM48 52h4v4h-4Z" fill="#3d6078"/>
+  <path d="M16 52h4v4h-4ZM40 52h4v4h-4Z" fill="#416981"/>
+  <path d="M20 52h4v4h-4ZM24 52h4v4h-4Z" fill="#4c9063"/>
+  <path d="M36 52h4v4h-4Z" fill="#47758c"/>
+  <path d="M28 52h4v4h-4ZM32 52h4v4h-4Z" fill="#4a7a91"/>
+  <path d="M44 52h4v4h-4Z" fill="#47885e"/>
+  <path d="M24 40h4v4h-4Z" fill="#9bd59e"/>
+</svg>

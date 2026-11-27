@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Split trail pixel comet</title>
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <path d="M36 12h12v4h4v12h-4v4H36v-4h-4V16h4ZM24 32h8v8h-8ZM16 40h8v8h-8Z" fill="#f3f2ee"/>
+  <path d="M16 28h8v4h-8ZM8 36h4v4H8ZM28 44h4v4h-4ZM20 52h4v4h-4Z" fill="#9d9da6"/>
+</svg>

@@ -18,9 +18,10 @@ export const viewport: Viewport = {
     width: "device-width",
     initialScale: 1,
     viewportFit: "cover",
+    themeColor: site.themeColor,
 };
 
-const description = `${site.role}\n\n${site.bio}`;
+const description = site.role;
 
 // Link previews (Discord, X, iMessage, Slack, LinkedIn). The card image
 // comes from opengraph-image.png and twitter-image.png beside this file;
