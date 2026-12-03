@@ -7,7 +7,7 @@ company and project headings use 16px Libre Baskerville; role descriptions use
 with accessible labels.
 
 The introduction beneath the name appears on both layouts. Its wording comes
-from `src/lib/site.json`, which also supplies the sharing metadata. Earlier
+from `src/content/site.json`, which also supplies the sharing metadata. Earlier
 mobile experience roles stay visible below the current position, indented with
 rounded L-shaped connectors. The dropdown expands only the work description,
 below the earlier roles so the role history stays together.
@@ -72,8 +72,8 @@ network access. Scripts print their generated report and screenshot locations.
 
 ## Link previews
 
-`src/lib/site.json` supplies the title, address, role and homepage bio. The preview
-description contains only the role. Open Graph and X use matching 512×512
+`src/content/site.json` supplies the title, address, role and homepage bio. The preview
+description contains only the role; the page's meta description, used by search results, adds the bio. Open Graph and X use matching 512×512
 New Horizon PNG thumbnails: a warm sunrise over a blue and green pixel Earth,
 with muted land patches and stepped ocean shading. This artwork is
 independent of the browser tab icon. Its source sketch is
@@ -85,7 +85,7 @@ ivory `h` and warm peach `y`. The SVG, 192px PNG, 180px Apple icon, and ICO
 card instead of a large banner. Discord documents its layout selection in
 [Link Previews](https://docs.discord.com/developers/link-previews/overview#preview-layouts).
 Other sharing apps control their own image placement and may truncate text.
-The shared `themeColor` in `src/lib/site.json` sets Discord's accent strip to
+The shared `themeColor` in `src/content/site.json` sets Discord's accent strip to
 warm peach (`#E4B18D`), matching the signature's `y`. The root viewport emits
 this as `theme-color`, and the local Discord illustrations use the same value
 in both themes. Browsers may also use this metadata to tint their interface.

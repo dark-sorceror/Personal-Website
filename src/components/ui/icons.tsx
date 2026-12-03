@@ -1,7 +1,3 @@
-"use client";
-
-import { trackLinkClick } from "@/lib/session";
-
 // The icons are 25px tall: the desktop zoom (0.72) turns that into a whole
 // 18px, where 26 left a fraction that Safari shaves off the right edge
 
@@ -12,6 +8,7 @@ export function GithubIcon() {
         <svg
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
+            focusable="false"
             overflow="visible"
             width="25"
             height="25"
@@ -29,10 +26,12 @@ export function GithubIcon() {
     );
 }
 
-function XIcon() {
+export function XIcon() {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
             width="25"
             height="25"
             viewBox="0 0 300 272"
@@ -45,9 +44,15 @@ function XIcon() {
     );
 }
 
-function LinkedInIcon() {
+export function LinkedInIcon() {
     return (
-        <svg xmlns="http://www.w3.org/2000/svg" height="25" viewBox="0 0 72 72">
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
+            height="25"
+            viewBox="0 0 72 72"
+        >
             <g fill="none" fillRule="evenodd">
                 <path
                     d="M8,72 L64,72 C68.418278,72 72,68.418278 72,64 L72,8 C72,3.581722 68.418278,0 64,0 L8,0 C3.581722,0 0,3.581722 0,8 L0,64 C0,68.418278 3.581722,72 8,72 Z"
@@ -62,10 +67,12 @@ function LinkedInIcon() {
     );
 }
 
-function GmailIcon() {
+export function GmailIcon() {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
             height="25"
             viewBox="52 42 88 66"
         >
@@ -81,44 +88,5 @@ function GmailIcon() {
                 d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"
             />
         </svg>
-    );
-}
-
-const LINKS = [
-    {
-        href: "https://github.com/dark-sorceror",
-        label: "GitHub",
-        Icon: GithubIcon,
-    },
-    { href: "https://x.com/darksorceror_", label: "X (Twitter)", Icon: XIcon },
-    {
-        href: "https://www.linkedin.com/in/haoyan160/",
-        label: "LinkedIn",
-        Icon: LinkedInIcon,
-    },
-    { href: "mailto:haoyan160@gmail.com", label: "Email", Icon: GmailIcon },
-];
-
-export function SidebarLinks() {
-    return (
-        <>
-            {LINKS.map(({ href, label, Icon }) => (
-                <a
-                    key={label}
-                    className="flex text-(--link-color) opacity-85 transition-opacity duration-200 hover:opacity-100 [&_svg]:overflow-visible phone:size-[44px] phone:items-center phone:justify-center phone:rounded-full phone:text-(--text) phone:[&_svg]:h-[18px] phone:[&_svg]:w-auto"
-                    href={href}
-                    target={href.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                        href.startsWith("http")
-                            ? "noopener noreferrer"
-                            : undefined
-                    }
-                    aria-label={label}
-                    onClick={() => trackLinkClick(label, href)}
-                >
-                    <Icon />
-                </a>
-            ))}
-        </>
     );
 }

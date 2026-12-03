@@ -1,12 +1,8 @@
 import { Fragment } from "react";
 import { ExperienceDisclosure } from "./ExperienceDisclosure";
 
-import { InlineLink } from "@/components/InlineLink";
-import {
-    formatDates,
-    type Entry,
-    type Role,
-} from "@/components/experienceData";
+import { InlineLink } from "@/components/ui/InlineLink";
+import { formatDates, type Entry, type Role } from "@/content/experience";
 import styles from "./Experience.module.css";
 
 // Small-caps sans for dates and places, matching the section labels
@@ -32,7 +28,8 @@ function Headline({ entry }: { entry: Entry }) {
             <span className={styles.role}>{entry.roles[0].title}</span>
             <span className={styles.separator}> @ </span>
             <span className={styles.company}>
-                <Logo src={entry.logo} alt={entry.company} />
+                {/* The name follows as text; an alt would read it twice */}
+                <Logo src={entry.logo} alt="" />
                 {entry.href ? (
                     <InlineLink href={entry.href}>{entry.company}</InlineLink>
                 ) : (

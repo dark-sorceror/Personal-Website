@@ -1,7 +1,7 @@
 "use client";
 
-import { AsciiCanvas } from "./background/experiments/AsciiCanvas";
-import { DEFAULT_SETTINGS } from "./background/experiments/settings";
+import { AsciiCanvas } from "./ascii/AsciiCanvas";
+import { DEFAULT_SETTINGS } from "./ascii/settings";
 import styles from "./MobileFooterArt.module.css";
 
 const FOOTER_SETTINGS = { ...DEFAULT_SETTINGS, size: 3.25, brightness: 100 };

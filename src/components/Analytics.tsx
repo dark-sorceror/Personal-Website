@@ -1,7 +1,7 @@
 "use client";
 
-import { useVisitorLog } from "@/hooks/log";
-import { usePageTracking } from "@/hooks/page";
+import { useVisitorLog } from "@/hooks/useVisitorLog";
+import { usePageTracking } from "@/hooks/usePageTracking";
 
 export function Analytics() {
     useVisitorLog();

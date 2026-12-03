@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
-import { HomePage } from "@/components/HomePage";
-import { MobileFooterArt } from "@/components/MobileFooterArt";
+import { HomePage } from "@/components/home/HomePage";
+import { MobileFooterArt } from "./MobileFooterArt";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { COMPACT_LAYOUT_QUERY } from "@/lib/viewport";
-import { AsciiCanvas } from "./experiments/AsciiCanvas";
-import { DEFAULT_SETTINGS } from "./experiments/settings";
+import { AsciiCanvas } from "./ascii/AsciiCanvas";
+import { DEFAULT_SETTINGS } from "./ascii/settings";
 import styles from "./deepSpace.module.css";
 
-export function DeepSpaceHomePage() {
+export function DeepSpaceHomePage({ updated }: { updated: string }) {
     const compact = useMediaQuery(COMPACT_LAYOUT_QUERY, false);
     const reduced = useMediaQuery("(prefers-reduced-motion: reduce)", true);
 
@@ -28,6 +28,7 @@ export function DeepSpaceHomePage() {
         >
             <div className={styles.content}>
                 <HomePage
+                    updated={updated}
                     appearanceClassName={styles.appearance}
                     footerArt={
                         <>

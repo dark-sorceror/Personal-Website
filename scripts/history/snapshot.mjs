@@ -10,6 +10,8 @@ const ROOT_ONLY = [
     "404",
     "robots.txt",
     "sitemap.xml",
+    "llms.txt",
+    "index.md",
     ".nojekyll",
 ];
 

@@ -15,16 +15,22 @@ Personal website of Hao Yan
 
 ```
 src/
-  app/          # App Router: layout, page, global styles
-  components/   # UI components (DotCanvas, ThemeToggle, ...)
-  hooks/        # Client hooks (page tracking, visitor log)
-  lib/          # Framework-free logic (Life engines, session state)
+  app/          # Routes, metadata files, and the agent files (robots, sitemap, llms.txt, index.md)
+  content/      # Site content as typed data: profile, experience, projects, gallery, books, quotes, links
+  components/
+    home/       # The homepage sections: experience, projects, bookshelf, quotes, Lumen demo, lightbox
+    ui/         # Shared controls: links, theme toggle, mobile dock, social links, icons
+    background/ # The deep-space backdrop, Life dots, and the ASCII renderer (ascii/)
+  hooks/        # React hooks (media queries, dock scroll, replay clock, visit log, page tracking)
+  lib/          # Framework-free logic (Life engine, sessions, history, agent files)
 worker/         # Visit counter: a Cloudflare Worker with D1
 ```
 
 See [site design and verification](docs/site-design.md) for layout behavior,
 rendering decisions and browser checks, and [ASCII backgrounds](docs/space-studies.md)
 for artwork sources and credits.
+The [agent files](docs/agents.md) (robots.txt, sitemap, llms.txt, a Markdown copy
+and JSON-LD) are built from the same content.
 
 ## Visit counter
 

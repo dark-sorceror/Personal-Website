@@ -4,7 +4,7 @@ import path from "node:path";
 const root = process.cwd();
 const output = path.join(root, ".social-preview");
 const site = JSON.parse(
-    await fs.readFile(path.join(root, "src/lib/site.json"), "utf8"),
+    await fs.readFile(path.join(root, "src/content/site.json"), "utf8"),
 );
 const escape = (value) =>
     String(value).replace(

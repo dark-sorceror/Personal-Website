@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { linkClassName } from "@/components/linkStyle";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { linkClassName } from "@/components/ui/linkStyle";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { timeline, type TimelineEntry } from "@/lib/history";
 
 // Unlisted: nothing links here and search engines are asked to stay out

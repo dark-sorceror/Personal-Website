@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 
-import type { ReplayClock } from "@/components/useReplayClock";
+import type { ReplayClock } from "@/hooks/useReplayClock";
 import styles from "./LumenFrame.module.css";
 
 // The card a Lumen replay plays in: a box the size of a project cover, a

@@ -206,7 +206,13 @@ export async function buildVersion(cache, v) {
             { cwd: src, env, log },
         );
 
-        const buildDays = [formatDay(new Date())];
+        // Footers show the build's day: older versions in the machine's
+        // time zone, newer ones in Hamilton's
+        const today = () => [
+            formatDay(new Date()),
+            formatDay(new Date(), "America/Toronto"),
+        ];
+        const buildDays = today();
         let era;
         let output;
         let routes = [];
@@ -232,7 +238,7 @@ export async function buildVersion(cache, v) {
             throw new Error("Neither a Vite nor a Next.js project");
         }
 
-        buildDays.push(formatDay(new Date()));
+        buildDays.push(...today());
 
         const partial = path.join(cache, `.${v.key}.partial`);
         const target = path.join(cache, v.key);

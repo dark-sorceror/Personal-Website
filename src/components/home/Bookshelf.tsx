@@ -1,4 +1,4 @@
-import { BOOKS } from "@/components/bookshelfData";
+import { BOOKS } from "@/content/books";
 import styles from "./Bookshelf.module.css";
 
 export function Bookshelf() {

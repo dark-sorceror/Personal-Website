@@ -1,6 +1,6 @@
 "use client";
 
-import { linkClassName } from "@/components/linkStyle";
+import { linkClassName } from "./linkStyle";
 import { trackLinkClick } from "@/lib/session";
 
 // A link that opens off-site pages in a new tab and logs the click. Styled

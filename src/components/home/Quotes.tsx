@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { QUOTES } from "@/components/quotesData";
+import { QUOTES } from "@/content/quotes";
 import styles from "./Quotes.module.css";
 
 // Long enough to read and forget about before the next one turns up

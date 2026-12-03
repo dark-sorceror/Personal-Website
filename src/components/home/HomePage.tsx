@@ -1,12 +1,12 @@
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { SidebarLinks } from "@/components/SidebarLinks";
-import { Bookshelf } from "@/components/Bookshelf";
-import { Projects } from "@/components/Projects";
-import { Quotes } from "@/components/Quotes";
-import { ExperienceList } from "@/components/Experience";
-import { CURRENTLY, PREVIOUSLY } from "@/components/experienceData";
-import { MobileDock } from "@/components/MobileDock";
-import site from "@/lib/site.json";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { SidebarLinks } from "@/components/ui/SidebarLinks";
+import { Bookshelf } from "./Bookshelf";
+import { Projects } from "./Projects";
+import { Quotes } from "./Quotes";
+import { ExperienceList } from "./Experience";
+import { CURRENTLY, PREVIOUSLY } from "@/content/experience";
+import { MobileDock } from "@/components/ui/MobileDock";
+import site from "@/content/site.json";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
     return (
@@ -17,12 +17,14 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 export function HomePage({
+    updated,
     appearanceClassName = "",
     footerArt,
 }: {
+    updated: string;
     appearanceClassName?: string;
     footerArt?: React.ReactNode;
-} = {}) {
+}) {
     // The gap above the page grows with the window's height, so a short
     // window doesn't spend a quarter of itself on it. It stays between 60px
     // and 150px, the original, which a full-height window on a 1440p
@@ -45,7 +47,9 @@ export function HomePage({
                 </div>
 
                 <main className="w-full min-w-0 flex-1 font-[family-name:var(--font-serif),Georgia,serif]">
-                    <header data-home-header className="mb-[30px]">
+                    {/* Not a <header>: some main-content extractors drop <header>
+                        elements, and the name and bio must survive */}
+                    <div data-home-header className="mb-[30px]">
                         <div
                             data-home-identity
                             className="flex items-center justify-between"
@@ -55,7 +59,7 @@ export function HomePage({
                                     {site.name}
                                 </h1>
                                 <p className="mobile-location hidden phone:block">
-                                    Hamilton, ON
+                                    {site.location}
                                 </p>
                             </div>
                             <div
@@ -68,7 +72,7 @@ export function HomePage({
                                     data-appearance-location
                                     className="mb-px ml-[10px] phone:hidden"
                                 >
-                                    Hamilton, ON
+                                    {site.location}
                                 </span>
                             </div>
                         </div>
@@ -78,7 +82,7 @@ export function HomePage({
                         >
                             {site.bio}
                         </p>
-                    </header>
+                    </div>
                     <section className="mb-[28px]">
                         <SectionLabel>Currently</SectionLabel>
                         <ExperienceList entries={CURRENTLY} />
@@ -100,12 +104,7 @@ export function HomePage({
                             data-last-updated
                             className="m-0 shrink-0 font-[system-ui] text-xs font-semibold tracking-[0.1em] uppercase text-(--text-muted)"
                         >
-                            Last updated{" "}
-                            {new Date().toLocaleDateString("en-US", {
-                                year: "numeric",
-                                month: "long",
-                                day: "numeric",
-                            })}
+                            Last updated {updated}
                         </p>
                         <Quotes />
                         {footerArt}

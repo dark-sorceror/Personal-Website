@@ -8,7 +8,7 @@ saved background preferences. Both layouts retain light and dark theme toggles.
 ## Rendering
 
 `DeepSpaceHomePage` and `MobileFooterArt` share `AsciiCanvas`, under
-`src/components/background/experiments/`. The renderer uses Canvas 2D, a cached
+`src/components/background/ascii/`. The renderer uses Canvas 2D, a cached
 glyph atlas, compiled field geometry and reusable buffers. It clears and redraws
 only changed glyph cells. The scalar sampler in `__fixtures__` provides numerical
 regression coverage and is not imported by application code.

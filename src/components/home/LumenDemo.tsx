@@ -1,7 +1,7 @@
 "use client";
 
-import { LumenFrame } from "@/components/LumenFrame";
-import { useReplayClock, type Timing } from "@/components/useReplayClock";
+import { LumenFrame } from "./LumenFrame";
+import { useReplayClock, type Timing } from "@/hooks/useReplayClock";
 import styles from "./LumenDemo.module.css";
 
 // A preview of Lumen's Drew on line, which is still being built. The card

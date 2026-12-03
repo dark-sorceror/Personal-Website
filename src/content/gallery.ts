@@ -20,7 +20,7 @@ export const GALLERIES = {
             src: "/media/projects/lumen/architecture.svg",
             width: 1200,
             height: 700,
-            alt: "Lumen decode-loop architecture",
+            alt: "Diagram of an editable context feeding Lumen's Qwen3-8B MLX decode loop and KV cache panel",
             caption:
                 "A hand-rolled MLX decode loop you can inspect between tokens",
         },
@@ -28,7 +28,7 @@ export const GALLERIES = {
             src: "/media/projects/lumen/edit-and-continue.svg",
             width: 1200,
             height: 700,
-            alt: "Edit-and-continue workflow",
+            alt: "Three-step edit, preview, continue diagram above a preserved-prefix and re-prefilled-suffix bar",
             caption:
                 "Edit the context and keep going, re-prefilling only the changed suffix",
         },
@@ -70,7 +70,7 @@ export const GALLERIES = {
             src: "/media/projects/goosetriever/architecture.png",
             width: 1412,
             height: 1104,
-            alt: "Goosetriever system architecture",
+            alt: "Goosetriever diagram linking cloud LLM planner, QNX Pi 5, nav Pi, S100 arm and Mac",
             caption:
                 "A cloud LLM picks the skill and a QNX Pi holds the safety interlock",
         },
@@ -78,7 +78,7 @@ export const GALLERIES = {
             src: "/media/projects/goosetriever/a-star.svg",
             width: 1000,
             height: 450,
-            alt: "A* route planning",
+            alt: "Grid map of obstacles and clearance cells with a purple A* route, start to goal",
             caption:
                 "A* searches the inflated costmap and keeps clear of obstacles",
         },
@@ -100,7 +100,7 @@ export const GALLERIES = {
             src: "/media/projects/goosetriever/heartbeat.svg",
             width: 1000,
             height: 300,
-            alt: "QNX safety heartbeat",
+            alt: "Timing chart of safe verdicts stopping and a GPIO heartbeat expiring after 200 ms",
             caption:
                 "A flat QNX heartbeat reads as stop, whether from a crash or a cut wire",
         },
@@ -110,7 +110,7 @@ export const GALLERIES = {
             src: "/media/projects/neurinese/style-transfer.png",
             width: 1600,
             height: 900,
-            alt: "Style transfer across characters",
+            alt: "Handwritten input character 你 above three generated characters, drawn on a black background",
             caption:
                 "Style pulled from one written character, applied to new ones",
         },
@@ -118,7 +118,7 @@ export const GALLERIES = {
             src: "/media/projects/neurinese/architecture.png",
             width: 1120,
             height: 1027,
-            alt: "System diagram",
+            alt: "Neurinese flowchart from user strokes through CNN recognizer, CVAE encoder, Markov chain and CVAE decoder",
             caption:
                 "A Markov chain picks the next character and the CVAE draws it in your style",
         },
@@ -126,14 +126,14 @@ export const GALLERIES = {
             src: "/media/projects/neurinese/generation.gif",
             width: 757,
             height: 291,
-            alt: "Generation demo",
+            alt: "Animated black canvas where Neurinese draws a handwritten character stroke by stroke",
             caption: "Neurinese drawing a character stroke by stroke",
         },
         {
             src: "/media/projects/neurinese/cvae.png",
             width: 1064,
             height: 1600,
-            alt: "CVAE internals",
+            alt: "Flowchart of the CVAE's LSTM encoder, latent vector and LSTM decoder with teacher forcing",
             caption:
                 "The CVAE's LSTM encoder and decoder, trained with teacher forcing",
         },
@@ -141,7 +141,7 @@ export const GALLERIES = {
             src: "/media/projects/neurinese/training-curves.png",
             width: 1600,
             height: 591,
-            alt: "Training curves",
+            alt: "Two loss charts: MSE levelling out, then ELBO falling over 40 epochs",
             caption:
                 "MSE mode collapse, then recovery once the decoder went MDN + CVAE",
         },
@@ -149,7 +149,7 @@ export const GALLERIES = {
             src: "/media/projects/neurinese/style-latent.png",
             width: 1500,
             height: 1200,
-            alt: "Style latent space",
+            alt: "Scatter plot of t-SNE style latents, coloured by character 你, 不 and 大",
             caption: "t-SNE of the 64-dim style latent, coloured by character",
         },
     ],

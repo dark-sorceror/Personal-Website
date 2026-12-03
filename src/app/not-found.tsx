@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { linkClassName } from "@/components/linkStyle";
+import { linkClassName } from "@/components/ui/linkStyle";
 
 export const metadata: Metadata = { title: "Not found · Hao Yan" };
 

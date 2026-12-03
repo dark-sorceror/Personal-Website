@@ -1,4 +1,4 @@
-import type { GalleryTopic } from "@/components/galleryData";
+import type { GalleryTopic } from "./gallery";
 
 export type Project = {
     title: string;

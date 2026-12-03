@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { SidebarLinks } from "./SidebarLinks";
 import { ThemeToggle } from "./ThemeToggle";
-import { useDockScroll } from "./useDockScroll";
+import { useDockScroll } from "@/hooks/useDockScroll";
 import { BackToTop } from "./BackToTop";
 import styles from "./MobileDock.module.css";
 

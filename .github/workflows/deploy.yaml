@@ -86,6 +86,10 @@ jobs:
               env:
                   NEXT_PUBLIC_VISIT_ENDPOINT: https://haoyan-analytics.ml3-bot.workers.dev
 
+            # robots.txt, sitemap, llms.txt, index.md and the JSON-LD
+            - name: Check agent files
+              run: npm run agents:verify
+
             # The live site is screenshotted with requests to other sites
             # refused, so the visit log can't fire
             - name: Add past versions

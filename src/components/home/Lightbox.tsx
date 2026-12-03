@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { GalleryImage } from "@/components/galleryData";
+import type { GalleryImage } from "@/content/gallery";
 
 function CloseIcon() {
     return (

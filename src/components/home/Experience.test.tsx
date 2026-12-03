@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { ExperienceList } from "@/components/Experience";
+import { ExperienceList } from "./Experience";
 
 describe("ExperienceList", () => {
     it("keeps a dateless role's column cell so earlier roles stay aligned", () => {
@@ -31,5 +31,30 @@ describe("ExperienceList", () => {
         );
 
         expect(cells).not.toBeNull();
+    });
+
+    it("gives the desktop company logo an empty alt, since the name follows as text", () => {
+        const html = renderToStaticMarkup(
+            <ExperienceList
+                entries={[
+                    {
+                        roles: [{ title: "Engineer", start: "Jan 2024" }],
+                        company: "Acme",
+                        href: "https://acme.test",
+                        logo: "/acme.png",
+                        badge: {
+                            logo: "/yc.png",
+                            alt: "Y Combinator",
+                            text: "YC S25",
+                        },
+                    },
+                ]}
+            />,
+        );
+        expect(html).not.toContain('alt="Acme"');
+        expect(html).toMatch(
+            /<img[^>]*src="\/acme.png"[^>]*alt=""|<img[^>]*alt=""[^>]*src="\/acme.png"/,
+        );
+        expect(html).toContain('alt="Y Combinator"');
     });
 });

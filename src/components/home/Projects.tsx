@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 
-import { GALLERIES, type GalleryTopic } from "@/components/galleryData";
-import { InlineLink } from "@/components/InlineLink";
-import { Lightbox } from "@/components/Lightbox";
-import { LumenDemo } from "@/components/LumenDemo";
-import { PROJECTS } from "@/components/projectsData";
-import { GithubIcon } from "@/components/SidebarLinks";
+import { GALLERIES, type GalleryTopic } from "@/content/gallery";
+import { InlineLink } from "@/components/ui/InlineLink";
+import { Lightbox } from "./Lightbox";
+import { LumenDemo } from "./LumenDemo";
+import { PROJECTS } from "@/content/projects";
+import { GithubIcon } from "@/components/ui/icons";
 import { trackGalleryView } from "@/lib/session";
 import styles from "./Projects.module.css";
 
@@ -57,9 +57,12 @@ export function Projects() {
                                                 : ""
                                         }`}
                                     >
+                                        {/* The button's aria-label names it for screen
+                                            readers; the alt describes the picture to text
+                                            converters and agents */}
                                         <img
                                             src={cover.src}
-                                            alt=""
+                                            alt={cover.alt}
                                             width={cover.width}
                                             height={cover.height}
                                             loading="lazy"

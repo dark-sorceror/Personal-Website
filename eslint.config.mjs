@@ -5,6 +5,11 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
     ...nextVitals,
     ...nextTs,
+    {
+        // The export ships images unoptimized (next.config.ts), so next/image
+        // would add nothing; plain <img> with explicit sizes is deliberate
+        rules: { "@next/next/no-img-element": "off" },
+    },
     // Override default ignores of eslint-config-next.
     globalIgnores([
         // Default ignores of eslint-config-next:

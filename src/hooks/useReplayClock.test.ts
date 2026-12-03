@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { advance, type Timing } from "@/components/useReplayClock";
+import { advance, type Timing } from "./useReplayClock";
 
 const TIMING: Timing = { fadeAt: 11_200, loop: 11_800, still: 6_000 };
 const { fadeAt: FADE_AT, loop: LOOP_MS } = TIMING;

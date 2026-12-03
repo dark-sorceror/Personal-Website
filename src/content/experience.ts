@@ -10,6 +10,9 @@ export type Entry = {
     // Newest first; roles[0] is the headline position
     roles: Role[];
     company: string;
+    // Schools and programmes, which the JSON-LD lists as alumniOf rather
+    // than worksFor. Omitted for work.
+    kind?: "education";
     href?: string;
     logo: string;
     // Small trailing badge, e.g. the YC batch
@@ -84,6 +87,7 @@ export const CURRENTLY: Entry[] = [
             },
         ],
         company: "McMaster University",
+        kind: "education",
         logo: "/media/logos/mcmaster.png",
     },
 ];
@@ -144,6 +148,7 @@ export const PREVIOUSLY: Entry[] = [
             },
         ],
         company: "International Baccalaureate",
+        kind: "education",
         logo: "/media/logos/ib.png",
     },
 ];
