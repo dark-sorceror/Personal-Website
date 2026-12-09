@@ -1,8 +1,9 @@
 # Site design and verification
 
 The homepage uses a compact reading layout on phones and a wider inline résumé
-on desktop. Both render the same experience data and date formatter. Mobile
-company and project headings use 16px Libre Baskerville; role descriptions use
+on desktop. Both are the same experience markup, rearranged with CSS: a second
+copy hidden for one layout would read as duplicate jobs to scrapers and agents.
+Mobile company and project headings use 16px Libre Baskerville; role descriptions use
 14px system sans and metadata uses 12px. The bookshelf shows four cover images
 with accessible labels.
 
@@ -12,8 +13,8 @@ mobile experience roles stay visible below the current position, indented with
 rounded L-shaped connectors. The dropdown expands only the work description,
 below the earlier roles so the role history stays together.
 
-Mobile experience details retain native `details`/`summary` semantics. The
-expand target covers the space beside the company link, which stays separately
+Mobile experience details retain native `details`/`summary` semantics, with the
+description beside the `details` so desktop can show it inline. The expand target covers the space beside the company link, which stays separately
 clickable above it. Titles, descriptions and dates share the desktop data source.
 The panels' height and text animate over 360ms when opening and 300ms when closing.
 Quick reversals start from the current geometry. Width changes settle the animation;
@@ -33,8 +34,8 @@ credits are in [ASCII backgrounds](space-studies.md).
 
 The Lumen replay uses stable character spans and reserved counter widths to
 avoid repeated intrinsic layout while text appears. Preserve those elements
-when changing the replay. Desktop and mobile markup deliberately differ where
-the reading layout or disclosure semantics require it.
+when changing the replay. Its text lives in `data-text` attributes that CSS
+draws, so scrapers read the written description instead of loose letters.
 
 ## Checks
 

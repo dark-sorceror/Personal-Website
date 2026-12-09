@@ -26,6 +26,11 @@
     gap: clamp(6px, 2cqi, 14px);
 }
 
+/* The replay's text (see LumenDemo.tsx) */
+.body [data-text]::before {
+    content: attr(data-text);
+}
+
 /* The line above the map: the tally as it fills, then what it drew on */
 .takeaway {
     margin: 0;

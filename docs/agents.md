@@ -47,6 +47,14 @@ may come from the visible text or from the page's accessible names and
 tooltips (the award prize is the one current case), and `agents:verify` checks
 both.
 
+## The homepage's own text
+
+Most agents read only the homepage, as HTML without its CSS or JavaScript, and
+never ask for `llms.txt` or `index.md`. So its text has to read well by itself:
+each job appears once, and the Lumen replay's text is drawn by CSS, leaving its
+written description. `agents:verify` fails if a role is repeated or if text is
+split into a tag per letter; unit tests cover the rest.
+
 ## Left out on purpose
 
 - `agents.txt`, `ai.txt`: no documented consumer reads them.
@@ -66,7 +74,7 @@ npm run build && npm run agents:verify
 ```
 
 CI runs the same check after the build. It reads `out/` and fails if a file is
-missing, the JSON-LD doesn't parse, or the JSON-LD names something the page
-doesn't show. After a deploy, run the live URL through Google's Rich Results
+missing, the JSON-LD doesn't parse, the JSON-LD names something the page
+doesn't show, or the homepage's text repeats a job. After a deploy, run the live URL through Google's Rich Results
 Test and the Schema.org validator, and submit `/sitemap.xml` in Search Console
 and Bing Webmaster Tools.

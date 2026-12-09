@@ -11,6 +11,10 @@ import styles from "./LumenDemo.module.css";
 // on light up, each for evidence Lumen saw itself: a file the agent
 // opened, a command it ran, a passage it quoted word for word. The rest
 // recede under a hatch, the key for what it didn't draw on.
+//
+// The replay's text is in data-text attributes, which the CSS draws. As text
+// in the HTML, scrapers and agents would read every typed letter, hidden label
+// and half-counted number; the description below gives them the same story.
 type Tile = {
     name: string;
     // Who put it there, which picks its tint
@@ -168,12 +172,14 @@ const size = (tokens: number) =>
 function Count({ value, total }: { value: number; total: number }) {
     return (
         <b className={styles.counter}>
-            <span className={styles.counterSize}>
-                {total.toLocaleString("en-US")}
-            </span>
-            <span className={styles.counterValue}>
-                {value.toLocaleString("en-US")}
-            </span>
+            <span
+                className={styles.counterSize}
+                data-text={total.toLocaleString("en-US")}
+            />
+            <span
+                className={styles.counterValue}
+                data-text={value.toLocaleString("en-US")}
+            />
         </b>
     );
 }
@@ -227,16 +233,22 @@ export function LumenDemo({
                     className={styles.label}
                     style={{ opacity: clamp(1 - 2 * l) }}
                 >
-                    <span>{tile.name}</span>
-                    <span className={styles.size}>{size(tile.tokens)}</span>
+                    <span data-text={tile.name} />
+                    <span
+                        className={styles.size}
+                        data-text={size(tile.tokens)}
+                    />
                 </span>
                 {tile.drew !== undefined && (
                     <span
                         className={`${styles.label} ${styles.litLabel}`}
                         style={{ opacity: clamp(2 * l - 1) }}
                     >
-                        <span>{tile.name}</span>
-                        <span className={styles.tag}>{DREW[tile.drew][0]}</span>
+                        <span data-text={tile.name} />
+                        <span
+                            className={styles.tag}
+                            data-text={DREW[tile.drew][0]}
+                        />
                     </span>
                 )}
             </span>
@@ -245,7 +257,7 @@ export function LumenDemo({
 
     // Text typed out to n characters. The rest is laid out but hidden, so
     // each line wraps to its full height from the first frame and the map
-    // above never moves. Keep text nodes stable and reveal characters through
+    // above never moves. Keep characters stable and reveal them through
     // visibility; slicing text each frame forced expensive intrinsic layouts.
     // The quoted passage is marked once the Quotes light comes on.
     const typed = (text: string, n: number) => {
@@ -263,14 +275,13 @@ export function LumenDemo({
                         (character, offset) => (
                             <span
                                 key={offset}
+                                data-text={character}
                                 className={
                                     cuts[k] + offset < n
                                         ? undefined
                                         : styles.untyped
                                 }
-                            >
-                                {character}
-                            </span>
+                            />
                         ),
                     )}
                 </span>
@@ -316,18 +327,24 @@ export function LumenDemo({
                     className={styles.takeaway}
                     style={{ ["--closed" as string]: closed }}
                 >
-                    Had <Count value={items} total={TOTAL_ITEMS} /> items
+                    <span data-text="Had " />
+                    <Count value={items} total={TOTAL_ITEMS} />
+                    <span data-text=" items" />
                     <span className={styles.swap}>
                         <span className={styles.tokens}>
-                            {"\u00a0· "}
-                            <Count value={tokens} total={TOTAL_TOKENS} /> tokens
+                            <span data-text={"\u00a0· "} />
+                            <Count value={tokens} total={TOTAL_TOKENS} />
+                            <span data-text=" tokens" />
                         </span>
                         <span style={{ opacity: closed }}>
-                            {"\u00a0· "}
+                            <span data-text={"\u00a0· "} />
                             <span className={styles.drewKey} />
-                            drew on <b>3</b> ·{" "}
+                            <span data-text="drew on " />
+                            <b data-text="3" />
+                            <span data-text=" · " />
                             <span className={styles.restKey} />
-                            didn&apos;t draw on <b>38</b>
+                            <span data-text="didn't draw on " />
+                            <b data-text="38" />
                         </span>
                     </span>
                 </p>
@@ -346,20 +363,22 @@ export function LumenDemo({
 
                 <div className={styles.talk}>
                     <p className={styles.message}>
-                        <span className={t < MESSAGE_AT ? styles.untyped : ""}>
-                            ›{" "}
-                        </span>
+                        <span
+                            className={t < MESSAGE_AT ? styles.untyped : ""}
+                            data-text="› "
+                        />
                         {typed(MESSAGE, typedMessage)}
                     </p>
                     <p className={styles.reply}>{typed(REPLY, streamed)}</p>
                     <p className={styles.drew}>
-                        <span style={{ opacity: lit(0) }}>Drew on </span>
+                        <span
+                            style={{ opacity: lit(0) }}
+                            data-text="Drew on "
+                        />
                         {DREW.map(([tag, what], i) => (
                             <span key={tag} style={{ opacity: lit(i) }}>
-                                {i > 0 && " · "}
-                                <b>
-                                    {tag} {what}
-                                </b>
+                                {i > 0 && <span data-text=" · " />}
+                                <b data-text={`${tag} ${what}`} />
                             </span>
                         ))}
                     </p>

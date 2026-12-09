@@ -1,6 +1,8 @@
 // Checks the files agents read, in a built export: robots.txt, sitemap.xml,
 // llms.txt, index.md, and the homepage's JSON-LD and <link> tags. Every fact
-// the JSON-LD names must also be visible on the page.
+// the JSON-LD names must also be visible on the page. The homepage's own text,
+// which is all most agents read, must say each job once and have no animation
+// text in it.
 //
 // usage: node scripts/agents/verify.mjs [out-dir]   (default: out)
 import fs from "node:fs/promises";
@@ -155,6 +157,34 @@ for (const { award } of projects) {
     found(label, visible, "visible text");
     if (prize) found(prize, corpus, "visible text or accessible names");
 }
+
+// Most agents read the HTML without its CSS, so a copy hidden for another
+// screen size reads as a second job. index.md lists every role once.
+const experience = decode(
+    (
+        html.match(/<h2[^>]*>Currently<[\s\S]*?<h2[^>]*>Projects</)?.[0] ?? ""
+    ).replace(/<[^>]*>/g, " "),
+).replace(/\s+/g, " ");
+const roles = [...(markdown ?? "").matchAll(/^- \*\*(.+?)\*\* ·/gm)].map(
+    (m) => m[1],
+);
+const times = (text, role) => text.split(role).length - 1;
+check(roles.length > 0, "index.md lists no roles");
+for (const role of new Set(roles)) {
+    const shown = times(experience, role);
+    const expected = times(roles.join("\n"), role);
+    check(
+        shown === expected,
+        `the homepage's HTML should say "${role}" ${expected}x, not ${shown}x`,
+    );
+}
+
+// Text that animates letter by letter reads as "w h y d o e s"
+const letters = html.match(/(?:<(\w+)[^>]*>[^<\s]<\/\1>){4,}/);
+check(
+    !letters,
+    `the homepage's HTML wraps each letter in a tag: "${letters?.[0].replace(/<[^>]+>/g, "")}…"`,
+);
 
 if (failures.length) {
     console.error(`Agent files: ${failures.length} problem(s)`);

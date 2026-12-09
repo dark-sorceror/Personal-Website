@@ -9,8 +9,11 @@ import {
 } from "react";
 import styles from "./Experience.module.css";
 
-// Keep native details/summary semantics. Only the content animates, leaving
-// the summary's tap target in place throughout opening, closing and reversal.
+// On phones, a tap shows or hides the description. Keep native details/summary
+// semantics. The description sits beside the <details> rather than in it, so
+// the desktop layout can show the same text inline; the CSS ties the two
+// together. Only the content animates, leaving the summary's tap target in
+// place throughout opening, closing and reversal.
 export function ExperienceDisclosure({
     label,
     children,
@@ -19,8 +22,8 @@ export function ExperienceDisclosure({
     children: ReactNode;
 }) {
     const details = useRef<HTMLDetailsElement>(null);
-    const panel = useRef<HTMLDivElement>(null);
-    const body = useRef<HTMLDivElement>(null);
+    const panel = useRef<HTMLSpanElement>(null);
+    const body = useRef<HTMLSpanElement>(null);
     const target = useRef<boolean | null>(null);
     const animations = useRef<Animation[]>([]);
 
@@ -81,8 +84,8 @@ export function ExperienceDisclosure({
             return;
         }
 
-        // Stay open until the closing animation finishes; closed native
-        // details otherwise hides its content immediately.
+        // Stay open until the closing animation finishes; closing the
+        // details otherwise hides the content immediately.
         root.open = true;
         const options: KeyframeAnimationOptions = {
             duration: opening ? 360 : 300,
@@ -117,30 +120,32 @@ export function ExperienceDisclosure({
     }
 
     return (
-        <details ref={details} className={styles.mobileDisclosure}>
-            <summary
-                className={styles.mobileToggle}
-                aria-label={label}
-                onClick={toggle}
-            >
-                <svg
-                    className={styles.chevron}
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    aria-hidden="true"
+        <>
+            <details ref={details} className={styles.disclosure}>
+                <summary
+                    className={styles.toggle}
+                    aria-label={label}
+                    onClick={toggle}
                 >
-                    <path d="m9 5 7 7-7 7" />
-                </svg>
-            </summary>
-            <div ref={panel} className={styles.disclosureContent}>
-                <div ref={body} className={styles.mobileDetails}>
+                    <svg
+                        className={styles.chevron}
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 5 7 7-7 7" />
+                    </svg>
+                </summary>
+            </details>
+            <span ref={panel} className={styles.panel}>
+                <span ref={body} className={styles.description}>
                     {children}
-                </div>
-            </div>
-        </details>
+                </span>
+            </span>
+        </>
     );
 }

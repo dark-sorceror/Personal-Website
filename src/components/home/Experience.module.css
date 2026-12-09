@@ -1,92 +1,114 @@
-/* Desktop retains the inline resume ledger. */
-.headline,
-.role,
-.company,
-.description,
-.badge {
-    display: contents;
+/* Desktop: an inline résumé ledger, laid out by the utility classes in
+   Experience.tsx. Small-caps sans for dates and places, matching the section
+   labels, with the place under the dates. */
+.meta {
+    font-family: system-ui;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
 }
-.mobileList {
+.place {
+    display: block;
+    font-weight: 400;
+}
+/* Generated, so text copied or scraped from the page reads "(YC S25)" */
+.badgeLogo::before {
+    content: " ";
+}
+.disclosure {
     display: none;
 }
 
+/* Phones: the same elements as a stacked row. The wrappers drop out of the
+   layout, leaving a grid with the logo in its first column and, in its second,
+   the company, role and dates, any earlier roles, and the description. */
 @media (width <= 640px),
     (width <= 1024px) and (height <= 500px) and (pointer: coarse) {
-    .desktopList {
-        display: none;
-    }
-    .mobileList {
-        display: flex;
-        flex-direction: column;
+    .list {
         gap: 24px;
         margin: 0;
         padding: 0;
         list-style: none;
+        font-size: inherit;
+        line-height: inherit;
     }
-    .mobileSummary {
-        display: grid;
+    .entry {
+        position: relative;
+        padding: 0;
+    }
+    .row {
         grid-template-columns: 26px minmax(0, 1fr);
         align-items: start;
         column-gap: 12px;
-        min-height: 44px;
-        padding-right: 24px;
     }
-    .mobileEntry {
-        position: relative;
+    .headline {
+        display: contents;
     }
-    .mobileToggle {
-        position: absolute;
-        top: -12px;
-        /* The title link sits above this larger target; empty row space expands. */
-        left: 38px;
-        right: -20px;
-        height: 60px;
-        padding: 0 14px 12px 0;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        list-style: none;
-        cursor: pointer;
-        border-radius: 4px;
-    }
-    .mobileToggle::-webkit-details-marker {
+    .separator,
+    .badgeLogo {
         display: none;
     }
-    .mobileToggle:focus-visible {
-        outline: 2px solid var(--link-color);
-        outline-offset: 6px;
+    .company,
+    .role,
+    .currentMeta,
+    .earlier,
+    .earlierMeta,
+    .panel {
+        grid-column: 2;
     }
-    .mobileLogo {
+    /* Room for the chevron */
+    .company,
+    .role,
+    .currentMeta {
+        margin-right: 24px;
+    }
+    .logo {
+        position: static;
+        grid-area: 1 / 1 / span 3;
         width: 26px;
         height: 26px;
-        margin-top: 1px;
-        object-fit: contain;
+        margin: 1px 0 0;
         border-radius: 3px;
     }
-    .mobilePosition {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-    }
-    .mobileCompany {
+    .company {
+        order: 1;
+        /* Above the toggle, and no wider than its text, so the rest of the
+           row stays the toggle's */
+        position: relative;
+        z-index: 1;
+        justify-self: start;
         font-family: var(--font-serif), Georgia, serif;
         font-size: 1rem;
         font-weight: 600;
         line-height: 1.45;
         color: var(--link-color);
     }
-    .mobileCompany a {
-        position: relative;
-        z-index: 1;
+    .company a {
         font-weight: inherit;
         text-decoration: none;
     }
-    .mobileCompany a:focus-visible,
-    .mobileCompany a:hover {
+    /* The badge and arrow open the link too */
+    .company a::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+    .company a:focus-visible,
+    .company a:hover {
         text-decoration: underline;
         text-decoration-thickness: 1px;
     }
-    .external {
+    .linkEnding {
+        white-space: nowrap;
+    }
+    .linkEnding::after {
+        content: "↗";
+        content: "↗" / "";
         display: inline-block;
         margin-left: 8px;
         font-family: system-ui, sans-serif;
@@ -94,66 +116,50 @@
         font-weight: 400;
         color: var(--text-muted);
     }
-    .linkEnding {
-        white-space: nowrap;
-    }
-    .mobileRole {
+    .role {
+        order: 2;
         margin-top: 2px;
         font-size: 0.875rem;
         line-height: 1.5;
         color: var(--text-muted);
     }
-    .mobileMeta {
+    .meta {
+        font-family: inherit;
+        font-size: var(--mobile-meta, 0.75rem);
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: normal;
+        text-transform: none;
+        white-space: normal;
+    }
+    .place {
+        display: inline;
+    }
+    .currentMeta {
+        order: 3;
         display: flex;
         flex-wrap: wrap;
         column-gap: 8px;
         margin-top: 5px;
-        font-size: var(--mobile-meta, 0.75rem);
-        font-variant-numeric: tabular-nums;
-        line-height: 1.5;
-        color: var(--text-muted);
     }
-    .mobileMeta:empty {
+    .currentMeta:empty,
+    .earlierMeta:empty {
         display: none;
     }
-    .mobilePlace::before {
+    .dot::before {
         content: "·";
         margin-right: 8px;
     }
-    .chevron {
-        color: var(--text-muted);
-        transition: transform 180ms ease;
-    }
-    .mobileDisclosure[open]:not([data-expanded="false"]) .chevron {
-        transform: rotate(90deg);
-    }
-    .disclosureContent {
-        overflow: hidden;
-    }
-    .mobileDetails {
-        margin-left: 38px;
-        padding-top: 10px;
-        font-size: var(--mobile-reading, 0.875rem);
-        line-height: 1.65;
-    }
-    .historyDate {
-        font-size: var(--mobile-meta, 0.75rem);
-        line-height: 1.5;
-        color: var(--text-muted);
-    }
-    .historyList {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin: 12px 0 0 38px;
-        padding: 0;
-        list-style: none;
-    }
-    .historyList li {
+    .earlier {
+        order: 4;
         position: relative;
+        margin-top: 12px;
         padding-left: 22px;
+        border: 0;
+        font-size: 0.8125rem;
+        line-height: 1.5;
     }
-    .historyList li::before {
+    .earlier::before {
         content: "";
         position: absolute;
         left: 1px;
@@ -165,13 +171,61 @@
         border-bottom-left-radius: 7px;
         opacity: 0.6;
     }
-    .historyTitle {
-        font-size: 0.8125rem;
-        line-height: 1.5;
-        color: var(--text-muted);
-    }
-    .historyDate {
+    .earlierMeta {
+        order: 4;
         margin-top: 3px;
+        padding-left: 22px;
+        font-variant-numeric: normal;
+    }
+
+    /* The company link sits above this larger target; empty row space expands */
+    .disclosure {
+        display: block;
+        position: absolute;
+        top: -12px;
+        left: 38px;
+        right: -20px;
+    }
+    .toggle {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        height: 60px;
+        padding: 0 14px 12px 0;
+        list-style: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    .toggle::-webkit-details-marker {
+        display: none;
+    }
+    .toggle:focus-visible {
+        outline: 2px solid var(--link-color);
+        outline-offset: 6px;
+    }
+    .chevron {
+        color: var(--text-muted);
+        transition: transform 180ms ease;
+    }
+    .disclosure[open]:not([data-expanded="false"]) .chevron {
+        transform: rotate(90deg);
+    }
+    .panel {
+        order: 5;
+        display: none;
+        overflow: hidden;
+    }
+    .disclosure[open] + .panel {
+        display: block;
+    }
+    .description {
+        display: block;
+        padding-top: 10px;
+        font-size: var(--mobile-reading, 0.875rem);
+        line-height: 1.65;
+    }
+    .description::first-letter {
+        text-transform: uppercase;
     }
 }
 @media (prefers-reduced-motion: reduce) {
